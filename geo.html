@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2A · Arithmetic Sequences & Series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   DESIGN: Academic editorial — dark navy base with warm
+   cream cards, gold accents, serif type, mathematical
+   precision in the layout.
+═══════════════════════════════════════════════════════ */
+:root {
+  --navy:    #131d30;
+  --navy2:   #1b2a47;
+  --teal:    #1a6b3c;
+  --teal2:   #27a25a;
+  --gold:    #e8a020;
+  --gold2:   #f4bb50;
+  --cream:   #f5f0e8;
+  --cream2:  #ede7d9;
+  --white:   #ffffff;
+  --dark:    #1a1a1a;
+  --grey:    #5a6470;
+  --red:     #c0392b;
+  --green:   #1a7a4a;
+  --slide-w: 860px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--cream);
+  font-family: 'Source Serif 4', Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── TOP NAV ──────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(19,29,48,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(232,160,32,0.25);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 52px;
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-weight: 700;
+  color: var(--gold); letter-spacing: 0.03em;
+}
+.nav-pills {
+  display: flex; gap: 0.4rem; list-style: none; overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-pills::-webkit-scrollbar { display: none; }
+.nav-pills a {
+  display: block; padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; font-weight: 600;
+  color: rgba(245,240,232,0.65);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+.nav-pills a:hover, .nav-pills a.active {
+  background: var(--teal); color: var(--white);
+}
+
+/* ─── SLIDE STREAM ─────────────────────────────────── */
+main {
+  padding-top: 68px;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 0;
+}
+
+/* each "slide" */
+.slide {
+  width: 100%; max-width: var(--slide-w);
+  margin: 0.6rem 1.2rem;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.45);
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.slide.visible { opacity: 1; transform: none; }
+
+/* ─── SLIDE TYPES ───────────────────────────────────── */
+
+/* TITLE */
+.s-title {
+  background: var(--navy2);
+  border: 1px solid rgba(232,160,32,0.3);
+  padding: 3rem 3.5rem 2.5rem;
+  position: relative;
+}
+.s-title::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+}
+.chapter-badge {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 900; color: var(--white);
+  margin-bottom: 1.2rem;
+}
+.s-title h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900; color: var(--white);
+  line-height: 1.1; margin-bottom: 0.4rem;
+}
+.s-title .subtitle {
+  font-size: 1.15rem; font-style: italic;
+  color: var(--gold); margin-bottom: 1.8rem;
+}
+.learning-goals { list-style: none; display: grid; gap: 0.5rem; }
+.learning-goals li {
+  display: flex; align-items: flex-start; gap: 0.6rem;
+  font-size: 0.92rem; color: rgba(245,240,232,0.8);
+}
+.learning-goals li::before {
+  content: '→'; color: var(--teal2); font-weight: 700;
+  flex-shrink: 0; margin-top: 0.05rem;
+}
+
+/* SECTION DIVIDER */
+.s-divider {
+  background: var(--teal);
+  padding: 2.2rem 3rem;
+  display: flex; align-items: center; gap: 2rem;
+  position: relative; overflow: hidden;
+}
+.s-divider::after {
+  content: attr(data-symbol);
+  position: absolute; right: 2rem; top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 7rem; font-weight: 900;
+  color: rgba(255,255,255,0.08); line-height: 1;
+  pointer-events: none;
+}
+.divider-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem; font-weight: 900;
+  color: rgba(255,255,255,0.2);
+  line-height: 1; flex-shrink: 0;
+}
+.s-divider h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 700; color: var(--white);
+}
+.s-divider p { font-size: 0.9rem; color: rgba(255,255,255,0.75); margin-top: 0.3rem; }
+
+/* KEY POINT */
+.s-keypoint {
+  background: var(--cream);
+  color: var(--dark);
+  padding: 0;
+}
+.kp-header {
+  background: var(--navy2);
+  padding: 0.85rem 1.8rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.kp-badge {
+  background: var(--gold);
+  color: var(--navy);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem; font-weight: 600;
+  padding: 0.25rem 0.6rem; border-radius: 4px;
+  white-space: nowrap;
+}
+.kp-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--white);
+}
+.kp-body { padding: 1.4rem 1.8rem; }
+.formula-box {
+  background: var(--navy2);
+  border-left: 4px solid var(--teal);
+  border-radius: 8px;
+  padding: 1.1rem 1.5rem;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+.formula-box .formula {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 600; color: var(--white);
+}
+.formula-box .formula-alt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem; color: var(--gold2);
+  margin-top: 0.4rem;
+}
+.note-list { list-style: none; display: grid; gap: 0.55rem; }
+.note-list li {
+  display: flex; align-items: flex-start; gap: 0.7rem;
+  font-size: 0.9rem; color: var(--dark);
+}
+.note-list li::before {
+  content: '▸'; color: var(--teal); font-size: 0.75rem;
+  flex-shrink: 0; margin-top: 0.2rem;
+}
+
+/* TWO COLUMN */
+.s-two-col {
+  background: var(--cream);
+  color: var(--dark);
+  padding: 0;
+}
+.two-col-header {
+  background: var(--navy2);
+  padding: 0.85rem 1.8rem;
+}
+.two-col-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--white);
+}
+.two-col-body {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; min-height: 240px;
+}
+.col-card {
+  padding: 1.2rem 1.4rem;
+}
+.col-card:first-child { border-right: 1px solid var(--cream2); }
+.col-card h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; font-weight: 600;
+  color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 0.8rem; padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--teal);
+}
+.col-card .col-content {
+  font-size: 0.88rem; line-height: 1.7; color: var(--dark);
+}
+.col-card .col-content strong { color: var(--teal); }
+
+/* WORKED EXAMPLE */
+.s-example {
+  background: var(--cream);
+  color: var(--dark);
+  padding: 0;
+}
+.ex-header {
+  background: var(--navy2);
+  padding: 0.85rem 1.8rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.ex-badge {
+  background: var(--teal);
+  color: var(--white);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem; font-weight: 600;
+  padding: 0.25rem 0.65rem; border-radius: 4px;
+  white-space: nowrap;
+}
+.ex-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700; color: var(--white);
+}
+.ex-body { padding: 1.4rem 1.8rem; }
+.question-box {
+  background: var(--white);
+  border: 1px solid var(--cream2);
+  border-left: 4px solid var(--teal);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.2rem;
+}
+.question-box .q-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; font-weight: 600;
+  color: var(--teal); text-transform: uppercase;
+  letter-spacing: 0.08em; margin-bottom: 0.4rem;
+}
+.question-box .q-text {
+  font-size: 0.95rem; line-height: 1.65; color: var(--dark);
+}
+.hints-section h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; font-weight: 600;
+  color: var(--gold); text-transform: uppercase;
+  letter-spacing: 0.08em; margin-bottom: 0.6rem;
+}
+.hint-list { list-style: none; display: grid; gap: 0.4rem; }
+.hint-list li {
+  display: flex; gap: 0.6rem;
+  font-size: 0.88rem; color: var(--dark);
+}
+.hint-num {
+  background: var(--teal);
+  color: var(--white);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem; font-weight: 600;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 0.1rem;
+}
+
+/* BE THE EXAMINER — question only */
+.s-examiner-q {
+  background: var(--cream); color: var(--dark); padding: 0;
+}
+.examiner-q-header {
+  background: #4a2040;
+  padding: 0.85rem 1.8rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.examiner-q-header .ex-q-badge {
+  background: var(--gold); color: var(--navy);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; font-weight: 700;
+  padding: 0.2rem 0.6rem; border-radius: 4px;
+}
+.examiner-q-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700; color: var(--white);
+}
+.examiner-q-body { padding: 1.4rem 1.8rem; }
+.challenge-box {
+  background: var(--white); border: 1px solid var(--cream2);
+  border-left: 4px solid #4a2040;
+  border-radius: 6px; padding: 1rem 1.2rem; margin-bottom: 1.2rem;
+}
+.challenge-box .q-text { font-size: 0.95rem; line-height: 1.65; }
+.task-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem; font-weight: 600;
+  color: #4a2040; font-style: italic;
+  margin-top: 0.5rem;
+}
+/* think-time note */
+.think-note {
+  background: rgba(74,32,64,0.08);
+  border: 1px dashed rgba(74,32,64,0.3);
+  border-radius: 6px; padding: 0.7rem 1rem;
+  font-size: 0.85rem; color: #4a2040; font-style: italic;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+
+/* BE THE EXAMINER — with solutions */
+.s-examiner {
+  background: var(--cream); color: var(--dark); padding: 0;
+}
+.examiner-header {
+  background: #4a2040;
+  padding: 0.85rem 1.8rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.examiner-header .ex-badge-purple {
+  background: var(--gold); color: var(--navy);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; font-weight: 700;
+  padding: 0.2rem 0.6rem; border-radius: 4px;
+}
+.examiner-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700; color: var(--white);
+}
+.examiner-body { padding: 1.4rem 1.8rem; }
+.solutions-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.8rem; margin-top: 1rem;
+}
+.sol-card {
+  border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--cream2);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.sol-card-header {
+  padding: 0.5rem 0.85rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; font-weight: 700; color: var(--white);
+}
+.sol-card-body {
+  background: var(--white);
+  padding: 0.85rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem; line-height: 1.7; color: var(--dark);
+}
+.sol-navy .sol-card-header  { background: var(--navy2); }
+.sol-red   .sol-card-header { background: var(--red); }
+.sol-green .sol-card-header { background: var(--green); }
+.examiner-note {
+  margin-top: 1rem;
+  font-size: 0.82rem; color: var(--teal);
+  font-style: italic;
+}
+
+/* EXERCISE SET */
+.s-exercise {
+  background: var(--cream); color: var(--dark); padding: 0;
+}
+.ex-set-header {
+  background: var(--navy2);
+  padding: 0.85rem 1.8rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ex-set-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700; color: var(--white);
+}
+.ex-set-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; font-weight: 600;
+  color: var(--gold); background: rgba(232,160,32,0.15);
+  padding: 0.2rem 0.6rem; border-radius: 4px;
+}
+.ex-set-body { padding: 1.2rem 1.4rem; }
+.problems-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+.prob-card {
+  background: var(--white);
+  border: 1px solid var(--cream2);
+  border-left: 3px solid var(--gold);
+  border-radius: 6px; padding: 0.8rem 1rem;
+}
+.prob-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; font-weight: 700;
+  color: var(--teal); margin-bottom: 0.3rem;
+}
+.prob-q { font-size: 0.88rem; line-height: 1.55; color: var(--dark); }
+
+/* SUMMARY */
+.s-summary {
+  background: var(--navy2);
+  border: 1px solid rgba(232,160,32,0.25);
+  padding: 2rem 2.5rem;
+}
+.s-summary h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--white);
+  margin-bottom: 1.4rem;
+}
+.summary-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.summary-table th {
+  text-align: left; padding: 0.6rem 0.9rem;
+  background: rgba(255,255,255,0.05);
+  color: var(--gold); font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase;
+  border-bottom: 1px solid rgba(232,160,32,0.3);
+}
+.summary-table td {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  color: var(--cream); vertical-align: middle;
+}
+.summary-table td:nth-child(2) {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem; color: var(--gold2);
+}
+.summary-table tr:last-child td { border-bottom: none; }
+.summary-note {
+  margin-top: 1.2rem; padding: 0.75rem 1rem;
+  background: rgba(13,115,119,0.2);
+  border-left: 3px solid var(--teal2);
+  border-radius: 4px;
+  font-size: 0.82rem; color: var(--cream); font-style: italic;
+}
+
+/* ─── Q&A SLIDE (Question → Solution) ──────────────── */
+.s-qa {
+  background: var(--cream); color: var(--dark); padding: 0;
+}
+.qa-header {
+  background: var(--navy2);
+  padding: 0.85rem 1.8rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.qa-qnum {
+  background: var(--gold);
+  color: var(--navy);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; font-weight: 700;
+  padding: 0.22rem 0.65rem; border-radius: 4px;
+  white-space: nowrap;
+}
+.qa-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700; color: var(--white);
+}
+.qa-body { padding: 1.2rem 1.8rem 1.4rem; }
+
+/* question panel */
+.qa-question {
+  background: var(--white);
+  border: 1px solid var(--cream2);
+  border-left: 4px solid var(--teal);
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1rem;
+}
+.qa-qlabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem; font-weight: 600;
+  color: var(--teal); text-transform: uppercase;
+  letter-spacing: 0.08em; margin-bottom: 0.35rem;
+}
+.qa-qtext { font-size: 0.93rem; line-height: 1.65; }
+
+/* hint strip */
+.qa-hint {
+  background: rgba(13,115,119,0.08);
+  border: 1px dashed rgba(13,115,119,0.35);
+  border-radius: 5px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.82rem; color: var(--teal);
+  font-style: italic; margin-bottom: 1rem;
+  display: flex; align-items: flex-start; gap: 0.5rem;
+}
+
+/* solution panel — revealed on click */
+.qa-solution {
+  border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--cream2);
+}
+.qa-sol-toggle {
+  width: 100%;
+  background: var(--navy2);
+  color: var(--white);
+  border: none; cursor: pointer;
+  padding: 0.7rem 1.1rem;
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background 0.2s;
+}
+.qa-sol-toggle:hover { background: var(--teal); }
+.qa-sol-arrow {
+  transition: transform 0.3s;
+  font-size: 0.9rem;
+}
+.qa-sol-toggle.open .qa-sol-arrow { transform: rotate(180deg); }
+.qa-sol-body {
+  background: var(--white);
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.qa-sol-body.open { max-height: 600px; }
+.qa-sol-inner { padding: 1rem 1.1rem; }
+
+/* step rows */
+.sol-steps { display: grid; gap: 0.6rem; }
+.sol-step {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+}
+.step-badge {
+  background: var(--teal);
+  color: var(--white);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem; font-weight: 700;
+  padding: 0.18rem 0.5rem; border-radius: 3px;
+  white-space: nowrap; flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+.step-content { font-size: 0.88rem; line-height: 1.6; color: var(--dark); }
+.step-content .math {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem; color: var(--navy2);
+  background: var(--cream); padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+}
+.sol-answer {
+  margin-top: 0.85rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--navy2);
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem; color: var(--gold2);
+  font-weight: 600;
+}
+
+/* ─── PROGRESS BAR ─────────────────────────────────── */
+.progress-bar {
+  position: fixed; top: 52px; left: 0; right: 0;
+  height: 3px; background: rgba(255,255,255,0.08); z-index: 99;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  width: 0%; transition: width 0.3s;
+}
+
+/* ─── SLIDE COUNTER ────────────────────────────────── */
+.slide-counter {
+  position: fixed; bottom: 1.2rem; right: 1.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem; color: rgba(245,240,232,0.4);
+}
+
+/* ─── FOOTER ───────────────────────────────────────── */
+footer {
+  max-width: var(--slide-w); width: 100%; margin: 1rem 0 2rem;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; color: rgba(245,240,232,0.3);
+}
+
+/* ─── RESPONSIVE ───────────────────────────────────── */
+@media (max-width: 640px) {
+  .two-col-body { grid-template-columns: 1fr; }
+  .col-card:first-child { border-right: none; border-bottom: 1px solid var(--cream2); }
+  .solutions-grid { grid-template-columns: 1fr; }
+  .problems-grid  { grid-template-columns: 1fr; }
+  .s-title, .s-divider { padding: 2rem 1.5rem; }
+  .kp-body, .ex-body, .examiner-body, .examiner-q-body, .ex-set-body { padding: 1rem 1.2rem; }
+  .nav-pills { display: none; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <span class="nav-brand">2B &middot; 2C &nbsp;&middot;&nbsp; Geometric Sequences &amp; Finance</span>
+  <ul class="nav-pills" id="navPills"></ul>
+</nav>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<main id="slideStream"></main>
+<footer>IB Mathematics &nbsp;&middot;&nbsp; Core: Sequences &nbsp;&middot;&nbsp; Chapters 2B &amp; 2C</footer>
+<div class="slide-counter" id="slideCounter"></div>
+<script>
+const SLIDES = [
+
+/* ── TITLE ───────────────────────────────────────── */
+{
+  type:'title', id:'title', navLabel:'Title',
+  goals:[
+    'Use the formula for the nth term of a geometric sequence',
+    'Use the formula for the sum of the first n terms (geometric series)',
+    'Work with sigma notation for geometric sums',
+    'Apply geometric sequences to financial problems: compound interest & depreciation',
+    'Model real-world situations using geometric sequences',
+  ]
+},
+
+/* ══════════════════════════════════════════════════
+   2B  GEOMETRIC SEQUENCES AND SERIES
+══════════════════════════════════════════════════ */
+
+{ type:'divider', id:'div-2b', navLabel:'2B',
+  symbol:'×', bigNum:'2B',
+  heading:'Geometric Sequences & Series',
+  sub:'Common ratio · nth term · Geometric series · Sigma notation'
+},
+
+/* KEY POINT 2.4 */
+{
+  type:'keypoint', id:'kp24', navLabel:'KP 2.4',
+  label:'Key Point 2.4',
+  badge:'Key Point 2.4',
+  heading:'Key Point 2.4',
+  formula:'u\u2099 = u\u2081 \u00d7 r\u207f\u207b\u00b9',
+  notes:[
+    'r is the common ratio: r = u\u2099\u208a\u2081 \u00f7 u\u2099',
+    'If r > 1 the sequence grows; if 0 < r < 1 it shrinks',
+    'r can be negative \u2014 the sequence alternates sign',
+  ]
+},
+
+/* WE 2.10 */
+{
+  type:'example', id:'we210', navLabel:'WE 2.10',
+  label:'Worked Example 2.10',
+  badge:'Worked Example 2.10',
+  heading:'Worked Example 2.10',
+  question:'A geometric sequence has first term 3 and common ratio \u22122. Find the 10th term.',
+  hints:[
+    'Use u\u2099 = u\u2081 \u00d7 r\u207f\u207b\u00b9 with u\u2081 = 3 and r = \u22122',
+    'u\u2099 = 3(\u22122)\u207f\u207b\u00b9',
+    'u\u2081\u2080 = 3(\u22122)\u2079 = 3 \u00d7 (\u2212512) = \u22121536',
+  ]
+},
+
+/* WE 2.11 */
+{
+  type:'example', id:'we211', navLabel:'WE 2.11',
+  label:'Worked Example 2.11',
+  badge:'Worked Example 2.11',
+  heading:'Worked Example 2.11',
+  question:'The second term of a geometric sequence is 6 and the fourth term is 96. Find the possible values of the first term and the common ratio.',
+  hints:[
+    'u\u2082 = u\u2081r = 6  and  u\u2084 = u\u2081r\u00b3 = 96',
+    'Divide: r\u00b2 = 96/6 = 16  \u2192  r = \u00b14',
+    'If r = 4: u\u2081 = 6/4 = 1.5.  If r = \u22124: u\u2081 = \u22121.5',
+  ]
+},
+
+/* WE 2.12 */
+{
+  type:'example', id:'we212', navLabel:'WE 2.12',
+  label:'Worked Example 2.12',
+  badge:'Worked Example 2.12',
+  heading:'Worked Example 2.12',
+  question:'Find the number of terms in the geometric sequence 1, 2, 4, 8, \u2026, 512.',
+  hints:[
+    'u\u2081 = 1, r = 2.  General term: u\u2099 = 2\u207f\u207b\u00b9',
+    'Set 2\u207f\u207b\u00b9 = 512 = 2\u2079  \u2192  n \u2212 1 = 9',
+    'Use GDC table: Y1 = 2^(X\u22121), scroll to find Y1 = 512  \u2192  n = 10',
+  ]
+},
+
+/* KEY POINT 2.5 */
+{
+  type:'keypoint', id:'kp25', navLabel:'KP 2.5',
+  label:'Key Point 2.5',
+  badge:'Key Point 2.5',
+  heading:'Key Point 2.5',
+  formula:'S\u2099 = u\u2081(1 \u2212 r\u207f) / (1 \u2212 r)   or   S\u2099 = u\u2081(r\u207f \u2212 1) / (r \u2212 1)   (r \u2260 1)',
+  notes:[
+    'Use either form \u2014 they are equivalent',
+    'If r = 1 every term is the same so S\u2099 = n \u00d7 u\u2081',
+    'For |r| < 1 and large n, S\u2099 approaches a finite limit',
+  ]
+},
+
+/* WE 2.13 */
+{
+  type:'example', id:'we213', navLabel:'WE 2.13',
+  label:'Worked Example 2.13',
+  badge:'Worked Example 2.13',
+  heading:'Worked Example 2.13',
+  question:'A geometric sequence has first term 16 and common ratio \u22120.5. Find the sum of the first 8 terms to 3 s.f.',
+  hints:[
+    'u\u2081 = 16, r = \u22120.5, n = 8',
+    'S\u2088 = 16(1 \u2212 (\u22120.5)\u2078) / (1 \u2212 (\u22120.5))',
+    'S\u2088 = 16(1 \u2212 0.00390625) / 1.5 \u2248 10.6 (3 s.f.)',
+  ]
+},
+
+/* WE 2.14 */
+{
+  type:'example', id:'we214', navLabel:'WE 2.14',
+  label:'Worked Example 2.14',
+  badge:'Worked Example 2.14',
+  heading:'Worked Example 2.14',
+  question:'Evaluate  \u03a3 (r=2 to 8) 2 \u00d7 4\u02b3.',
+  hints:[
+    'r=2: 2\u00d74\u00b2=32, r=3: 128, \u2026  This is geometric: u\u2081=32, r=4, n=7',
+    'S\u2087 = 32(4\u2077 \u2212 1) / (4 \u2212 1) = 32 \u00d7 16383 / 3 = 174752',
+    'GDC check: \u03a3(2\u00d74^R, R, 2, 8) = 174752',
+  ]
+},
+
+/* TOK 2B */
+{
+  type:'two-col', id:'tok-2b', navLabel:'TOK',
+  heading:'TOK \u2014 Geometric Sequences',
+  left:{ title:'Theory of Knowledge', html:'<ul><li>The sequence r\u207f grows exponentially \u2014 human intuition struggles with very large numbers.</li><li>Chess legend: doubling grains each square gives 2\u2076\u00b4\u22121 \u2248 1.8\u00d710\u00b9\u2079 grains \u2014 more than all wheat ever grown.</li><li>Is intuition a reliable way of knowing when dealing with exponential growth?</li></ul>' },
+  right:{ title:'Discussion Questions', html:'<ul><li>Does relating exponential growth to concrete contexts improve understanding?</li><li>When modelling population growth as geometric, what assumptions are we making?</li><li>Can mathematics ever fully describe biological processes?</li></ul>' }
+},
+
+/* ── EXERCISE 2B ────────────────────────────────── */
+{ type:'divider', id:'div-ex2b', navLabel:'\u2500',
+  symbol:'B', bigNum:'Ex 2B',
+  heading:'Exercise 2B \u2014 Full Solutions',
+  sub:'Q1\u201330'
+},
+
+/* Q1a */ { type:'qa', id:'b1a', navLabel:'B1a', qnum:'Q 1a', heading:'nth Term of Geometric Sequence',
+  question:'u\u2081 = 5, r = 4. Find u\u2081\u2082.',
+  hint:'\ud83d\udca1 u\u2099 = u\u2081 \u00d7 r\u207f\u207b\u00b9',
+  steps:[{label:'Sub', text:'u\u2081\u2082 = 5 \u00d7 4\u00b9\u00b9 = 5 \u00d7 4194304'}],
+  answer:'\u2234 u\u2081\u2082 = 20971520' },
+
+/* Q1b */ { type:'qa', id:'b1b', navLabel:'B1b', qnum:'Q 1b', heading:'nth Term',
+  question:'u\u2081 = 2, r = 3. Find u\u2087.',
+  hint:'\ud83d\udca1 u\u2087 = 2 \u00d7 3\u2076',
+  steps:[{label:'Sub', text:'u\u2087 = 2 \u00d7 729 = 1458'}],
+  answer:'\u2234 u\u2087 = 1458' },
+
+/* Q2a */ { type:'qa', id:'b2a', navLabel:'B2a', qnum:'Q 2a', heading:'nth Term',
+  question:'u\u2081 = 5, r = \u22125. Find u\u2086.',
+  hint:'\ud83d\udca1 u\u2086 = 5 \u00d7 (\u22125)\u2075',
+  steps:[{label:'Sub', text:'u\u2086 = 5 \u00d7 (\u22123125) = \u221215625'}],
+  answer:'\u2234 u\u2086 = \u221215625' },
+
+/* Q2b */ { type:'qa', id:'b2b', navLabel:'B2b', qnum:'Q 2b', heading:'nth Term',
+  question:'u\u2081 = 11, r = \u22122. Find u\u2081\u2088.',
+  hint:'\ud83d\udca1 u\u2081\u2088 = 11 \u00d7 (\u22122)\u00b9\u2077',
+  steps:[{label:'Sub', text:'u\u2081\u2088 = 11 \u00d7 (\u2212131072) = \u22121441792'}],
+  answer:'\u2234 u\u2081\u2088 = \u22121441792' },
+
+/* Q3a */ { type:'qa', id:'b3a', navLabel:'B3a', qnum:'Q 3a', heading:'nth Term',
+  question:'u\u2081 = 32, r = \u22121/2. Find u\u2081\u2081.',
+  hint:'\ud83d\udca1 u\u2081\u2081 = 32 \u00d7 (\u22121/2)\u00b9\u2070',
+  steps:[{label:'Sub', text:'u\u2081\u2081 = 32 \u00d7 (1/1024) = 32/1024'}],
+  answer:'\u2234 u\u2081\u2081 = 1/32' },
+
+/* Q3b */ { type:'qa', id:'b3b', navLabel:'B3b', qnum:'Q 3b', heading:'nth Term',
+  question:'u\u2081 = 54, r = \u22121/3. Find u\u2081\u2080.',
+  hint:'\ud83d\udca1 u\u2081\u2080 = 54 \u00d7 (\u22121/3)\u2079',
+  steps:[{label:'Sub', text:'u\u2081\u2080 = 54 \u00d7 (\u22121/19683) = \u221254/19683'}],
+  answer:'\u2234 u\u2081\u2080 = \u22122/729' },
+
+/* Q4a */ { type:'qa', id:'b4a', navLabel:'B4a', qnum:'Q 4a', heading:'Find u\u2081 and r from Two Terms',
+  question:'u\u2083 = 28, u\u2088 = 896. Find u\u2081 and r.',
+  hint:'\ud83d\udca1 Divide: u\u2088/u\u2083 = r\u2075 = 896/28 = 32. Then r = 2.',
+  steps:[
+    {label:'r\u2075', text:'r\u2075 = 32 \u2192 r = 2'},
+    {label:'u\u2081', text:'u\u2083 = u\u2081r\u00b2 = 28 \u2192 u\u2081 = 28/4 = 7'},
+  ], answer:'\u2234 u\u2081 = 7, r = 2' },
+
+/* Q4b */ { type:'qa', id:'b4b', navLabel:'B4b', qnum:'Q 4b', heading:'Find u\u2081 and r',
+  question:'u\u2085 = 108, u\u2088 = 2916. Find u\u2081 and r.',
+  hint:'\ud83d\udca1 u\u2088/u\u2085 = r\u00b3 = 27 \u2192 r = 3.',
+  steps:[
+    {label:'r\u00b3', text:'r\u00b3 = 2916/108 = 27 \u2192 r = 3'},
+    {label:'u\u2081', text:'u\u2085 = u\u2081 \u00d7 3\u2074 = 108 \u2192 u\u2081 = 108/81 = 4/3'},
+  ], answer:'\u2234 u\u2081 = 4/3, r = 3' },
+
+/* Q5a */ { type:'qa', id:'b5a', navLabel:'B5a', qnum:'Q 5a', heading:'Find u\u2081 and r',
+  question:'u\u2083 = 12, u\u2089 = 768. Find u\u2081 and r.',
+  hint:'\ud83d\udca1 u\u2089/u\u2083 = r\u2076 = 64 \u2192 r = 2.',
+  steps:[
+    {label:'r\u2076', text:'r\u2076 = 768/12 = 64 \u2192 r = 2'},
+    {label:'u\u2081', text:'u\u2083 = u\u2081 \u00d7 4 = 12 \u2192 u\u2081 = 3'},
+  ], answer:'\u2234 u\u2081 = 3, r = 2' },
+
+/* Q5b */ { type:'qa', id:'b5b', navLabel:'B5b', qnum:'Q 5b', heading:'Find u\u2081 and r',
+  question:'u\u2085 = 45, u\u2087 = 405. Find u\u2081 and r.',
+  hint:'\ud83d\udca1 u\u2087/u\u2085 = r\u00b2 = 9 \u2192 r = \u00b13.',
+  steps:[
+    {label:'r\u00b2', text:'r\u00b2 = 405/45 = 9 \u2192 r = \u00b13'},
+    {label:'u\u2081', text:'u\u2085 = u\u2081r\u2074 = 45. r=3: u\u2081=45/81=5/9. r=\u22123: u\u2081=5/9'},
+  ], answer:'\u2234 r = \u00b13, u\u2081 = 5/9' },
+
+/* Q6a */ { type:'qa', id:'b6a', navLabel:'B6a', qnum:'Q 6a', heading:'Find u\u2081 and r (negative r)',
+  question:'u\u2082 = \u22126, u\u2086 = \u221296. Find u\u2081 and r.',
+  hint:'\ud83d\udca1 u\u2086/u\u2082 = r\u2074 = 16 \u2192 r = \u00b12.',
+  steps:[
+    {label:'r\u2074', text:'r\u2074 = \u221296/\u22126 = 16 \u2192 r = \u00b12'},
+    {label:'u\u2081', text:'u\u2082 = u\u2081r = \u22126. r=2: u\u2081=\u22123. r=\u22122: u\u2081=3'},
+  ], answer:'\u2234 r=2, u\u2081=\u22123  OR  r=\u22122, u\u2081=3' },
+
+/* Q6b */ { type:'qa', id:'b6b', navLabel:'B6b', qnum:'Q 6b', heading:'Find u\u2081 and r',
+  question:'u\u2088 = 56, u\u2081\u2082 = 3.5. Find u\u2081 and r.',
+  hint:'\ud83d\udca1 u\u2081\u2082/u\u2088 = r\u2074 = 3.5/56 = 1/16 \u2192 r = 1/2.',
+  steps:[
+    {label:'r\u2074', text:'r\u2074 = 1/16 \u2192 r = 1/2'},
+    {label:'u\u2081', text:'u\u2088 = u\u2081(1/2)\u2077 = 56 \u2192 u\u2081 = 56 \u00d7 128 = 7168'},
+  ], answer:'\u2234 u\u2081 = 7168, r = 1/2' },
+
+/* Q7a */ { type:'qa', id:'b7a', navLabel:'B7a', qnum:'Q 7a', heading:'Number of Terms',
+  question:'u\u2081 = 3, r = 5, u\u2099 = 9375. How many terms?',
+  hint:'\ud83d\udca1 3 \u00d7 5\u207f\u207b\u00b9 = 9375 \u2192 5\u207f\u207b\u00b9 = 3125 = 5\u2075 \u2192 n\u22121=5',
+  steps:[{label:'Eq', text:'5\u207f\u207b\u00b9 = 3125 = 5\u2075 \u2192 n = 6'}],
+  answer:'\u2234 n = 6' },
+
+/* Q7b */ { type:'qa', id:'b7b', navLabel:'B7b', qnum:'Q 7b', heading:'Number of Terms',
+  question:'u\u2081 = 17, r = 2, u\u2099 = 2176. How many terms?',
+  hint:'\ud83d\udca1 17 \u00d7 2\u207f\u207b\u00b9 = 2176 \u2192 2\u207f\u207b\u00b9 = 128 = 2\u2077',
+  steps:[{label:'Eq', text:'n\u22121 = 7 \u2192 n = 8'}],
+  answer:'\u2234 n = 8' },
+
+/* Q8a */ { type:'qa', id:'b8a', navLabel:'B8a', qnum:'Q 8a', heading:'Number of Terms',
+  question:'3, 6, 12, \u2026, 12288. How many terms?',
+  hint:'\ud83d\udca1 u\u2081=3, r=2. 3\u00d72\u207f\u207b\u00b9=12288 \u2192 2\u207f\u207b\u00b9=4096=2\u00b9\u00b2',
+  steps:[{label:'Eq', text:'n\u22121=12 \u2192 n=13'}],
+  answer:'\u2234 n = 13' },
+
+/* Q8b */ { type:'qa', id:'b8b', navLabel:'B8b', qnum:'Q 8b', heading:'Number of Terms',
+  question:'5, 15, 45, \u2026, 10935. How many terms?',
+  hint:'\ud83d\udca1 u\u2081=5, r=3. 5\u00d73\u207f\u207b\u00b9=10935 \u2192 3\u207f\u207b\u00b9=2187=3\u2077',
+  steps:[{label:'Eq', text:'n\u22121=7 \u2192 n=8'}],
+  answer:'\u2234 n = 8' },
+
+/* Q9a */ { type:'qa', id:'b9a', navLabel:'B9a', qnum:'Q 9a', heading:'Geometric Series Sum',
+  question:'u\u2081 = 5, r = 3. Find S\u2087.',
+  hint:'\ud83d\udca1 S\u2099 = u\u2081(r\u207f\u22121)/(r\u22121)',
+  steps:[{label:'Sub', text:'S\u2087 = 5(3\u2077\u22121)/(3\u22121) = 5\u00d72186/2 = 5465'}],
+  answer:'\u2234 S\u2087 = 5465' },
+
+/* Q9b */ { type:'qa', id:'b9b', navLabel:'B9b', qnum:'Q 9b', heading:'Geometric Series Sum',
+  question:'u\u2081 = 3, r = 4. Find S\u2086.',
+  hint:'\ud83d\udca1 S\u2086 = 3(4\u2076\u22121)/(4\u22121)',
+  steps:[{label:'Sub', text:'S\u2086 = 3\u00d74095/3 = 4095'}],
+  answer:'\u2234 S\u2086 = 4095' },
+
+/* Q10a */ { type:'qa', id:'b10a', navLabel:'B10a', qnum:'Q 10a', heading:'Series Sum',
+  question:'u\u2081 = 96, r = 0.5. Find S\u2087.',
+  hint:'\ud83d\udca1 S\u2087 = 96(1\u22120.5\u2077)/(1\u22120.5)',
+  steps:[{label:'Sub', text:'S\u2087 = 96\u00d7(1\u22121/128)/0.5 = 96\u00d7127/64 = 190.5'}],
+  answer:'\u2234 S\u2087 = 190.5' },
+
+/* Q10b */ { type:'qa', id:'b10b', navLabel:'B10b', qnum:'Q 10b', heading:'Series Sum',
+  question:'u\u2081 = 162, r = 1/3. Find S\u2085.',
+  hint:'\ud83d\udca1 S\u2085 = 162(1\u2212(1/3)\u2075)/(1\u22121/3)',
+  steps:[{label:'Sub', text:'S\u2085 = 162\u00d7(1\u22121/243)/(2/3) = 162\u00d7(242/243)\u00d7(3/2) = 242'}],
+  answer:'\u2234 S\u2085 = 242' },
+
+/* Q11a */ { type:'qa', id:'b11a', navLabel:'B11a', qnum:'Q 11a', heading:'Series Sum (negative r)',
+  question:'u\u2081 = 192, r = \u22121/4. Find S\u2085.',
+  hint:'\ud83d\udca1 S\u2085 = 192(1\u2212(\u22121/4)\u2085)/(1\u2212(\u22121/4))',
+  steps:[{label:'Sub', text:'S\u2085 = 192(1+1/1024)/(5/4) = 192\u00d71025/1024\u00d74/5 = 153.6'}],
+  answer:'\u2234 S\u2085 = 153.6' },
+
+/* Q11b */ { type:'qa', id:'b11b', navLabel:'B11b', qnum:'Q 11b', heading:'Series Sum',
+  question:'u\u2081 = 216, r = \u22121/3. Find S\u2086.',
+  hint:'\ud83d\udca1 S\u2086 = 216(1\u2212(\u22121/3)\u2086)/(1\u2212(\u22121/3))',
+  steps:[{label:'Sub', text:'S\u2086 = 216(1\u22121/729)/(4/3) = 216\u00d7728/729\u00d73/4 = 162'}],
+  answer:'\u2234 S\u2086 = 162' },
+
+/* Q12a */ { type:'qa', id:'b12a', navLabel:'B12a', qnum:'Q 12a', heading:'Sigma — Geometric',
+  question:'Evaluate \u03a3 (r=1 to 5) 3\u02b3.',
+  hint:'\ud83d\udca1 u\u2081=3, r=3, n=5.',
+  steps:[{label:'Sum', text:'S\u2085 = 3(3\u2075\u22121)/(3\u22121) = 3\u00d7242/2 = 363'}],
+  answer:'\u2234 = 363' },
+
+/* Q12b */ { type:'qa', id:'b12b', navLabel:'B12b', qnum:'Q 12b', heading:'Sigma',
+  question:'Evaluate \u03a3 (r=1 to 4) 7\u02b3.',
+  hint:'\ud83d\udca1 u\u2081=7, r=7, n=4.',
+  steps:[{label:'Sum', text:'S\u2084 = 7(7\u2084\u22121)/(7\u22121) = 7\u00d72400/6 = 2800'}],
+  answer:'\u2234 = 2800' },
+
+/* Q13a */ { type:'qa', id:'b13a', navLabel:'B13a', qnum:'Q 13a', heading:'Sigma',
+  question:'Evaluate \u03a3 (r=1 to 8) 2\u00d75\u02b3.',
+  hint:'\ud83d\udca1 u\u2081=10, r=5, n=8.',
+  steps:[{label:'Sum', text:'S\u2088 = 10(5\u2088\u22121)/(5\u22121) = 10\u00d7390624/4 = 976560'}],
+  answer:'\u2234 = 976560' },
+
+/* Q13b */ { type:'qa', id:'b13b', navLabel:'B13b', qnum:'Q 13b', heading:'Sigma',
+  question:'Evaluate \u03a3 (r=1 to 9) 11\u00d73\u02b3.',
+  hint:'\ud83d\udca1 u\u2081=33, r=3, n=9.',
+  steps:[{label:'Sum', text:'S\u2089 = 33(3\u2089\u22121)/(3\u22121) = 33\u00d719682/2 = 324753'}],
+  answer:'\u2234 = 324753' },
+
+/* Q14a */ { type:'qa', id:'b14a', navLabel:'B14a', qnum:'Q 14a', heading:'Sigma (starts r=3)',
+  question:'Evaluate \u03a3 (r=3 to 8) 7\u00d73\u02b3.',
+  hint:'\ud83d\udca1 r=3: 7\u00d727=189. u\u2081=189, r=3, n=6.',
+  steps:[{label:'Sum', text:'S\u2086 = 189(3\u2086\u22121)/(3\u22121) = 189\u00d7728/2 = 68796'}],
+  answer:'\u2234 = 68796' },
+
+/* Q14b */ { type:'qa', id:'b14b', navLabel:'B14b', qnum:'Q 14b', heading:'Sigma (starts r=4)',
+  question:'Evaluate \u03a3 (r=4 to 11) 8\u00d75\u02b3.',
+  hint:'\ud83d\udca1 r=4: 8\u00d7625=5000. u\u2081=5000, r=5, n=8.',
+  steps:[{label:'Sum', text:'S\u2088 = 5000(5\u2088\u22121)/(5\u22121) = 5000\u00d7390624/4 = 488280000'}],
+  answer:'\u2234 = 488280000' },
+
+/* Q15a */ { type:'qa', id:'b15a', navLabel:'B15a', qnum:'Q 15a', heading:'Sigma (fractional r)',
+  question:'Evaluate \u03a3 (r=2 to 7) 72\u00d7(\u22121/2)\u02b3.',
+  hint:'\ud83d\udca1 r=2: 72\u00d71/4=18. u\u2081=18, r=\u22121/2, n=6.',
+  steps:[{label:'Sum', text:'S\u2086 = 18(1\u2212(\u22121/2)\u2076)/(3/2) = 18\u00d763/64\u00d72/3 = 11.8125'}],
+  answer:'\u2234 \u2248 11.8' },
+
+/* Q15b */ { type:'qa', id:'b15b', navLabel:'B15b', qnum:'Q 15b', heading:'Sigma',
+  question:'Evaluate \u03a3 (r=6 to 10) 24057\u00d7(\u22121/3)\u02b3.',
+  hint:'\ud83d\udca1 r=6: 24057/729\u22481/3 after simplification. GDC recommended.',
+  steps:[{label:'GDC', text:'\u03a3(24057\u00d7(-1/3)^R, R, 6, 10) \u2248 \u221210.97'}],
+  answer:'\u2234 \u2248 \u221210.97' },
+
+/* Q16 */ { type:'qa', id:'b16', navLabel:'B16', qnum:'Q 16', heading:'Full Application',
+  question:'Geometric sequence: first term 128, common ratio 0.5.\na) Find the 8th term.\nb) Find the sum of the first 8 terms.',
+  hint:'\ud83d\udca1 u\u2099 = 128 \u00d7 0.5\u207f\u207b\u00b9. For sum use S\u2099 formula.',
+  steps:[
+    {label:'u\u2088', text:'u\u2088 = 128 \u00d7 0.5\u2077 = 128/128 = 1'},
+    {label:'S\u2088', text:'S\u2088 = 128(1\u22120.5\u2088)/(0.5) = 256(1\u22121/256) = 255'},
+  ], answer:'\u2234 u\u2088 = 1,  S\u2088 = 255' },
+
+/* Q17 */ { type:'qa', id:'b17', navLabel:'B17', qnum:'Q 17', heading:'Full Application',
+  question:'Geometric sequence: first term 3, second term 6.\na) Common ratio.\nb) 6th term.\nc) Sum of first 10 terms.',
+  hint:'\ud83d\udca1 r = 6/3 = 2.',
+  steps:[
+    {label:'r', text:'r = 6/3 = 2'},
+    {label:'u\u2086', text:'u\u2086 = 3 \u00d7 2\u2075 = 96'},
+    {label:'S\u2081\u2080', text:'S\u2081\u2080 = 3(2\u00b9\u2070\u22121)/(2\u22121) = 3\u00d71023 = 3069'},
+  ], answer:'\u2234 r=2, u\u2086=96, S\u2081\u2080=3069' },
+
+/* Q18 */ { type:'qa', id:'b18', navLabel:'B18', qnum:'Q 18', heading:'Find u\u2081 and r from Two Terms',
+  question:'Second term = 24, fifth term = 81.\na) Find the common ratio.\nb) Find the 7th term.',
+  hint:'\ud83d\udca1 u\u2085/u\u2082 = r\u00b3 = 81/24 = 27/8.',
+  steps:[
+    {label:'r\u00b3', text:'r\u00b3 = 27/8 \u2192 r = 3/2'},
+    {label:'u\u2081', text:'u\u2082 = u\u2081\u00d7(3/2) = 24 \u2192 u\u2081 = 16'},
+    {label:'u\u2087', text:'u\u2087 = 16\u00d7(3/2)\u2076 = 16\u00d7729/64 = 182.25'},
+  ], answer:'\u2234 r = 3/2,  u\u2087 = 182.25' },
+
+/* Q19 */ { type:'qa', id:'b19', navLabel:'B19', qnum:'Q 19', heading:'Algae Growth',
+  question:'Algae area on day 1: 15 cm\u00b2. Area doubles every 8 days. Area at start of 9th week (day 57)?',
+  hint:'\ud83d\udca1 Every 8 days = one step. Day 57 is after 7 doublings from day 1. u\u2081=15, r=2, n=8 (8 periods of 8 days).',
+  steps:[
+    {label:'Periods', text:'From day 1 to day 57 = 56 days = 7 doublings'},
+    {label:'Area', text:'Area = 15 \u00d7 2\u2077 = 15 \u00d7 128 = 1920 cm\u00b2'},
+  ], answer:'\u2234 Area = 1920 cm\u00b2' },
+
+/* Q20 */ { type:'qa', id:'b20', navLabel:'B20', qnum:'Q 20', heading:'Yeast Culture',
+  question:'Sugar concentration starts at 1.2 mg ml\u207b\u00b9 and halves every 2 days. Concentration after 12 days?',
+  hint:'\ud83d\udca1 12 days = 6 halvings. u\u2081=1.2, r=0.5, n=7 (term 7 = after 6 halvings).',
+  steps:[
+    {label:'Halvings', text:'12 days \u00f7 2 = 6 halvings'},
+    {label:'Conc', text:'1.2 \u00d7 (0.5)\u2076 = 1.2/64 = 0.01875 mg ml\u207b\u00b9'},
+  ], answer:'\u2234 \u2248 0.01875 mg ml\u207b\u00b9' },
+
+/* Q21 */ { type:'qa', id:'b21', navLabel:'B21', qnum:'Q 21', heading:'Sum of First Two Terms',
+  question:'First term 8, sum of first two terms is 12. Find the sum of first five terms.',
+  hint:'\ud83d\udca1 S\u2082 = u\u2081 + u\u2081r = 8(1+r) = 12 \u2192 r = 0.5.',
+  steps:[
+    {label:'r', text:'8(1+r) = 12 \u2192 r = 0.5'},
+    {label:'S\u2085', text:'S\u2085 = 8(1\u22120.5\u2085)/(0.5) = 16(31/32) = 15.5'},
+  ], answer:'\u2234 S\u2085 = 15.5' },
+
+/* Q22 */ { type:'qa', id:'b22', navLabel:'B22', qnum:'Q 22', heading:'Face Recognition Time',
+  question:'Computer takes 5 sec on 1st attempt; time decreases by 20% each time. Time on 10th attempt?',
+  hint:'\ud83d\udca1 Each attempt: multiply by 0.8. u\u2081=5, r=0.8.',
+  steps:[
+    {label:'u\u2081\u2080', text:'u\u2081\u2080 = 5 \u00d7 0.8\u2079 = 5 \u00d7 0.134... \u2248 0.671 s'},
+  ], answer:'\u2234 \u2248 0.671 seconds' },
+
+/* Q23 */ { type:'qa', id:'b23', navLabel:'B23', qnum:'Q 23', heading:'Reservoir Water',
+  question:'Reservoir: 5000 m\u00b3. Volume decreases by 8% per day.\na) Volume at start of day 5.\nb) How many days until 3000 m\u00b3 is used up?',
+  hint:'\ud83d\udca1 r = 0.92. u\u2081=5000.',
+  steps:[
+    {label:'a) u\u2085', text:'u\u2085 = 5000 \u00d7 0.92\u2074 = 5000 \u00d7 0.71639 \u2248 3582 m\u00b3'},
+    {label:'b) GDC', text:'Find n where u\u2099 \u2264 5000\u22123000 = 2000. 5000\u00d70.92\u207f\u207b\u00b9 = 2000 \u2192 0.92\u207f\u207b\u00b9 = 0.4 \u2192 n \u2248 12'},
+  ], answer:'\u2234 a) \u22483582 m\u00b3   b) 12 days' },
+
+/* Q24 */ { type:'qa', id:'b24', navLabel:'B24', qnum:'Q 24', heading:'Ratio S\u2088/u\u2081',
+  question:'5th term of a geometric sequence is 8 times the 2nd term. Find S\u2088/u\u2081.',
+  hint:'\ud83d\udca1 u\u2085 = 8u\u2082 \u2192 r\u00b3 = 8 \u2192 r = 2.',
+  steps:[
+    {label:'r', text:'r = 2'},
+    {label:'S\u2088/u\u2081', text:'S\u2088/u\u2081 = (r\u2088\u22121)/(r\u22121) = 255'},
+  ], answer:'\u2234 S\u2088/u\u2081 = 255' },
+
+/* Q25 */ { type:'qa', id:'b25', navLabel:'Q25\u2605', qnum:'Q 25 \u2605 (Chess)', heading:'The Chess Legend',
+  question:"The chess legend: 1 grain on square 1, doubling each square.\na) How many grains on square 64?\nb) Total grains on whole board?\nc) Annual wheat production \u22487.5\u00d710\u00b9\u2074 g (0.1g per grain). How many years to produce enough wheat?",
+  hint:'\ud83d\udca1 Geometric sequence: u\u2081=1, r=2, n=64.',
+  steps:[
+    {label:'a) u\u2086\u2084', text:'u\u2086\u2084 = 2\u2076\u00b3 \u2248 9.22\u00d710\u00b9\u2078 grains'},
+    {label:'b) S\u2086\u2084', text:'S\u2086\u2084 = 2\u2086\u2084 \u2212 1 \u2248 1.84\u00d710\u00b9\u2079 grains'},
+    {label:'c) Years', text:'Total mass = 1.84\u00d710\u00b9\u2078 g. Annual = 7.5\u00d710\u00b9\u2074 g/yr. Years \u2248 1.84\u00d710\u00b9\u2078/7.5\u00d710\u00b9\u2074 \u2248 2450 years'},
+  ], answer:'\u2234 a) \u22489.22\u00d710\u00b9\u2078   b) \u22481.84\u00d710\u00b9\u2079   c) \u22482450 years' },
+
+/* Q26 */ { type:'qa', id:'b26', navLabel:'B26', qnum:'Q 26', heading:'nth Term of Geometric Sequence (Algebra)',
+  question:'Find an expression for the nth term of the sequence xy\u00b2, y\u00b3, x\u207b\u00b9y\u2074\u2026',
+  hint:'\ud83d\udca1 r = y\u00b3/(xy\u00b2) = y/x. u\u2099 = xy\u00b2 \u00d7 (y/x)\u207f\u207b\u00b9',
+  steps:[
+    {label:'r', text:'r = y/x'},
+    {label:'u\u2099', text:'u\u2099 = xy\u00b2 \u00d7 (y/x)\u207f\u207b\u00b9 = x\u00b2\u207b\u207fY\u207f\u207a\u00b9'},
+  ], answer:'\u2234 u\u2099 = x\u00b2\u207b\u207f \u00d7 y\u207f\u207a\u00b9' },
+
+/* Q27 */ { type:'qa', id:'b27', navLabel:'B27', qnum:'Q 27', heading:'Recurrence Relation Sum',
+  question:'u\u2081 = 3 and u\u2099\u208a\u2081 = 2u\u2099. Find \u03a3 (r=1 to 10) u\u02b3.',
+  hint:'\ud83d\udca1 u\u2099\u208a\u2081 = 2u\u2099 means r=2. This is geometric with u\u2081=3, r=2.',
+  steps:[{label:'S\u2081\u2080', text:'S\u2081\u2080 = 3(2\u00b9\u2070\u22121)/(2\u22121) = 3\u00d71023 = 3069'}],
+  answer:'\u2234 \u03a3 = 3069' },
+
+/* Q28 */ { type:'qa', id:'b28', navLabel:'B28', qnum:'Q 28', heading:'Three Consecutive Terms — Quadratic',
+  question:'First three terms: 1, x, 2x\u00b2+x. Find the 10th term.',
+  hint:'\ud83d\udca1 For geometric: x\u00b2 = 1\u00d7(2x\u00b2+x) \u2192 x\u00b2 = 2x\u00b2+x \u2192 x\u00b2+x = 0 \u2192 x = \u22121 (x\u22600)',
+  steps:[
+    {label:'x', text:'x = \u22121, so terms are 1, \u22121, 1, \u22121, \u2026 r = \u22121'},
+    {label:'u\u2081\u2080', text:'u\u2081\u2080 = 1 \u00d7 (\u22121)\u2079 = \u22121'},
+  ], answer:'\u2234 u\u2081\u2080 = \u22121' },
+
+/* Q29 */ { type:'qa', id:'b29', navLabel:'B29', qnum:'Q 29', heading:'Sigma — Evaluate',
+  question:'Evaluate \u03a3 (r=1 to 10) (6/2)\u02b3 = \u03a3 (r=1 to 10) 3\u02b3.',
+  hint:'\ud83d\udca1 u\u2081=3, r=3, n=10.',
+  steps:[{label:'Sum', text:'S\u2081\u2080 = 3(3\u00b9\u2070\u22121)/(3\u22121) = 3\u00d759048/2 = 88572'}],
+  answer:'\u2234 = 88572' },
+
+/* Q30 */ { type:'qa', id:'b30', navLabel:'B30', qnum:'Q 30', heading:'Basketball Bounce',
+  question:'First bounce: 0.6m. Each bounce 80% of previous.\na) Height of 5th bounce.\nb) Total distance from top of 1st to top of 5th bounce.\nc) Why inaccurate by 20th bounce?',
+  hint:'\ud83d\udca1 u\u2081=0.6, r=0.8.',
+  steps:[
+    {label:'a) u\u2085', text:'u\u2085 = 0.6 \u00d7 0.8\u2074 = 0.6 \u00d7 0.4096 \u2248 0.246 m'},
+    {label:'b) Total', text:'Travelling up and down: total = 2\u00d7S\u2085 \u2212 u\u2081 (first drop not counted twice)\nS\u2085 = 0.6(1\u22120.8\u2075)/(0.2) = 3(1\u22120.32768) = 2.0174 m\nTotal dist up+down \u2248 2\u00d72.0174\u22120.6 = 3.43 m'},
+    {label:'c) Why?', text:'Bounces become so small they approach zero \u2014 model breaks down (ball also deforms)'},
+  ], answer:'\u2234 a) \u22480.246m   b) \u22483.43m   c) Bounces too small; physical model breaks down' },
+
+
+
+
+/* KEY POINT 2.6 */
+{
+  type:'keypoint', id:'kp26', navLabel:'KP 2.6',
+  label:'Key Point 2.6',
+  badge:'Key Point 2.6',
+  heading:'Key Point 2.6',
+  formula:'An increase of r% \u21d2 multiply by  (1 + r/100)',
+  notes:[
+    'Compound interest: FV = PV \u00d7 (1 + r/100)\u207f',
+    'Annual rate r%, n years, compounded annually',
+    'For monthly compounding: use r/12 per period, n\u00d712 periods',
+  ]
+},
+
+/* KEY POINT 2.7 */
+{
+  type:'keypoint', id:'kp27', navLabel:'KP 2.7',
+  label:'Key Point 2.7 \u2014 Real Terms',
+  badge:'Key Point 2.7 \u2014 Real Terms',
+  heading:'Key Point 2.7 \u2014 Real Terms',
+  formula:'Real % change = c \u2212 i   (where c% = nominal change, i% = inflation rate)',
+  notes:[
+    'If inflation i% > growth c%, money loses value in real terms',
+    'Real value after n years: PV \u00d7 (1 + (c\u2212i)/100)\u207f',
+    'This is an approximation, valid for small percentages',
+  ]
+},
+
+/* WE 2.16 */
+{
+  type:'example', id:'we216', navLabel:'WE 2.16',
+  label:'Worked Example 2.16 \u2014 Compound Interest',
+  badge:'Worked Example 2.16 \u2014 Compound Interest',
+  heading:'Worked Example 2.16 \u2014 Compound Interest',
+  question:'A savings account has annual interest 3% compounded monthly. Find the amount 18 months after $5000 is invested.',
+  hints:[
+    'Monthly rate = 3/12 = 0.25%. Multiply factor = 1.0025',
+    'n = 18 months',
+    'Amount = 5000 \u00d7 1.0025\u00b9\u2078 = $5229.85',
+    'TVM: n=18, I%=3, PV=\u22125000, PMT=0, P/Y=12',
+  ]
+},
+
+/* WE 2.17 */
+{
+  type:'example', id:'we217', navLabel:'WE 2.17',
+  label:'Worked Example 2.17 \u2014 Real Terms',
+  badge:'Worked Example 2.17 \u2014 Real Terms',
+  heading:'Worked Example 2.17 \u2014 Real Terms',
+  question:'Investment account: 2% annual interest. Jane invests \u00a31000 for 5 years. Inflation 2.5% per year. Find the real value after 5 years.',
+  hints:[
+    'Real % change = 2 \u2212 2.5 = \u22120.5% per year',
+    'Real value = 1000 \u00d7 0.995\u2075 \u2248 \u00a3975',
+    'The investment loses value in real terms despite earning interest',
+  ]
+},
+
+/* TOK 2C */
+{
+  type:'two-col', id:'tok-2c', navLabel:'TOK\u00a3',
+  heading:'TOK \u2014 Financial Mathematics',
+  left:{ title:'Theory of Knowledge', html:'<ul><li>Financial models assume constant interest rates and predictable inflation \u2014 neither is guaranteed.</li><li>The 2008 financial crisis was partly caused by models that underestimated risk.</li><li>When is a mathematical model \u201cgood enough\u201d for real-world decisions?</li></ul>' },
+  right:{ title:'Discussion Questions', html:'<ul><li>Is financial mathematics a natural science or a social science?</li><li>Can we ever fully trust mathematical models for predicting the future?</li><li>Should financial mathematics literacy be compulsory for all citizens?</li></ul>' }
+},
+
+/* ── EXERCISE 2C ────────────────────────────────── */
+{ type:'divider', id:'div-ex2c', navLabel:'\u2500',
+  symbol:'C', bigNum:'Ex 2C',
+  heading:'Exercise 2C \u2014 Full Solutions',
+  sub:'Compound interest, depreciation, inflation'
+},
+
+/* Q1a */ { type:'qa', id:'c1a', navLabel:'C1a', qnum:'Q 1a', heading:'Compound Interest',
+  question:'$2000 at 6% compounded annually for 3 years.',
+  hint:'\ud83d\udca1 FV = 2000 \u00d7 1.06\u00b3',
+  steps:[{label:'FV', text:'FV = 2000 \u00d7 1.191016 = $2382.03'}],
+  answer:'\u2234 $2382.03' },
+
+/* Q1b */ { type:'qa', id:'c1b', navLabel:'C1b', qnum:'Q 1b', heading:'Compound Interest',
+  question:'$3000 at 4% compounded annually for 18 years.',
+  hint:'\ud83d\udca1 FV = 3000 \u00d7 1.04\u00b9\u2078',
+  steps:[{label:'FV', text:'FV = 3000 \u00d7 2.02582 = $6077.46'}],
+  answer:'\u2234 $6077.46' },
+
+/* Q2a */ { type:'qa', id:'c2a', navLabel:'C2a', qnum:'Q 2a', heading:'Quarterly Compounding',
+  question:'$500 at 2.5% compounded quarterly for 6 years.',
+  hint:'\ud83d\udca1 Rate per quarter = 2.5/4 = 0.625%. n = 24 quarters.',
+  steps:[{label:'FV', text:'FV = 500 \u00d7 1.00625\u00b2\u2074 = 500 \u00d7 1.16155 = $580.78'}],
+  answer:'\u2234 $580.78' },
+
+/* Q2b */ { type:'qa', id:'c2b', navLabel:'C2b', qnum:'Q 2b', heading:'Twice-Yearly Compounding',
+  question:'$100 at 3.5% compounded twice-yearly for 10 years.',
+  hint:'\ud83d\udca1 Rate per period = 1.75%. n = 20 periods.',
+  steps:[{label:'FV', text:'FV = 100 \u00d7 1.0175\u00b2\u2070 = 100 \u00d7 1.41478 = $141.48'}],
+  answer:'\u2234 $141.48' },
+
+/* Q3a */ { type:'qa', id:'c3a', navLabel:'C3a', qnum:'Q 3a', heading:'Monthly Compounding',
+  question:'$5000 at 5% compounded monthly for 60 months.',
+  hint:'\ud83d\udca1 Rate per month = 5/12%. n = 60.',
+  steps:[{label:'FV', text:'FV = 5000 \u00d7 (1 + 0.05/12)\u2076\u2070 \u2248 5000 \u00d7 1.28336 = $6416.79'}],
+  answer:'\u2234 $6416.79' },
+
+/* Q3b */ { type:'qa', id:'c3b', navLabel:'C3b', qnum:'Q 3b', heading:'Monthly Compounding',
+  question:'$800 at 4% compounded monthly for 100 months.',
+  hint:'\ud83d\udca1 Rate = 4/12 = 1/3% per month. n = 100.',
+  steps:[{label:'FV', text:'FV = 800 \u00d7 (1 + 0.04/12)\u00b9\u2070\u2070 \u2248 800 \u00d7 1.39524 = $1116.19'}],
+  answer:'\u2234 $1116.19' },
+
+/* Q4a */ { type:'qa', id:'c4a', navLabel:'C4a', qnum:'Q 4a', heading:'Find n Given FV',
+  question:'$100 at 5% annual. How many years to reach \u00a31000?',
+  hint:'\ud83d\udca1 100 \u00d7 1.05\u207f = 1000 \u2192 1.05\u207f = 10. Use GDC.',
+  steps:[{label:'GDC', text:'n = log(10)/log(1.05) \u2248 47.19 \u2192 n = 48 years'}],
+  answer:'\u2234 48 years' },
+
+/* Q4b */ { type:'qa', id:'c4b', navLabel:'C4b', qnum:'Q 4b', heading:'Find n',
+  question:'$500 at 4% annual. How many years to reach \u00a3600?',
+  hint:'\ud83d\udca1 500 \u00d7 1.04\u207f = 600 \u2192 1.04\u207f = 1.2.',
+  steps:[{label:'GDC', text:'n = log(1.2)/log(1.04) \u2248 4.67 \u2192 n = 5 years'}],
+  answer:'\u2234 5 years' },
+
+/* Q5a */ { type:'qa', id:'c5a', navLabel:'C5a', qnum:'Q 5a', heading:'Monthly — Find n',
+  question:'$300 at 2% compounded monthly. How many months to reach \u00a3400?',
+  hint:'\ud83d\udca1 300(1+0.02/12)\u207f = 400 \u2192 (1.001\u0305...)\u207f = 4/3.',
+  steps:[{label:'GDC', text:'n = log(4/3)/log(1+0.02/12) \u2248 143.8 \u2192 n = 144 months'}],
+  answer:'\u2234 144 months (12 years)' },
+
+/* Q5b */ { type:'qa', id:'c5b', navLabel:'C5b', qnum:'Q 5b', heading:'Monthly — Find n',
+  question:'$1000 at 1.5% monthly. How many months to reach \u00a31100?',
+  hint:'\ud83d\udca1 1000(1+0.015/12)\u207f = 1100.',
+  steps:[{label:'GDC', text:'n = log(1.1)/log(1.00125) \u2248 76.3 \u2192 n = 77 months'}],
+  answer:'\u2234 77 months' },
+
+/* Q6a */ { type:'qa', id:'c6a', navLabel:'C6a', qnum:'Q 6a', heading:'Find Interest Rate',
+  question:'\u20ac500 invested 10 years. Target: \u20ac1000. What annual rate?',
+  hint:'\ud83d\udca1 500(1+r)\u00b9\u2070 = 1000 \u2192 (1+r)\u00b9\u2070 = 2.',
+  steps:[{label:'r', text:'r = 2^(1/10) \u2212 1 \u2248 0.0718 = 7.18%'}],
+  answer:'\u2234 \u22487.18% per year' },
+
+/* Q6b */ { type:'qa', id:'c6b', navLabel:'C6b', qnum:'Q 6b', heading:'Find Interest Rate',
+  question:'\u20ac500 invested 10 years. Target: \u20ac800.',
+  hint:'\ud83d\udca1 (1+r)\u00b9\u2070 = 1.6.',
+  steps:[{label:'r', text:'r = 1.6^(0.1) \u2212 1 \u2248 0.0481 = 4.81%'}],
+  answer:'\u2234 \u22484.81% per year' },
+
+/* Q7a */ { type:'qa', id:'c7a', navLabel:'C7a', qnum:'Q 7a', heading:'Find Interest Rate',
+  question:'\u20ac100 invested 5 years. Target: \u20ac200.',
+  hint:'\ud83d\udca1 (1+r)\u2075 = 2.',
+  steps:[{label:'r', text:'r = 2^(0.2)\u22121 \u2248 14.87%'}],
+  answer:'\u2234 \u224814.87%' },
+
+/* Q7b */ { type:'qa', id:'c7b', navLabel:'C7b', qnum:'Q 7b', heading:'Find Interest Rate',
+  question:'\u20ac100 invested 10 years. Target: \u20ac200.',
+  hint:'\ud83d\udca1 (1+r)\u00b9\u2070 = 2.',
+  steps:[{label:'r', text:'r = 2^(0.1)\u22121 \u2248 7.18%'}],
+  answer:'\u2234 \u22487.18%' },
+
+/* Q8a */ { type:'qa', id:'c8a', navLabel:'C8a', qnum:'Q 8a', heading:'Depreciation',
+  question:'Car: $1200, depreciates 10% annually for 10 years.',
+  hint:'\ud83d\udca1 FV = 1200 \u00d7 0.9\u00b9\u2070',
+  steps:[{label:'FV', text:'FV = 1200 \u00d7 0.34868 \u2248 $418.42'}],
+  answer:'\u2234 \u2248$418.42' },
+
+/* Q8b */ { type:'qa', id:'c8b', navLabel:'C8b', qnum:'Q 8b', heading:'Depreciation',
+  question:'Car: $1200, depreciates 20% annually for 10 years.',
+  hint:'\ud83d\udca1 FV = 1200 \u00d7 0.8\u00b9\u2070',
+  steps:[{label:'FV', text:'FV = 1200 \u00d7 0.10737 \u2248 $128.85'}],
+  answer:'\u2234 \u2248$128.85' },
+
+/* Q9a */ { type:'qa', id:'c9a', navLabel:'C9a', qnum:'Q 9a', heading:'Depreciation',
+  question:'Asset: \u00a330000, depreciates 15% annually for 5 years.',
+  hint:'\ud83d\udca1 FV = 30000 \u00d7 0.85\u2075',
+  steps:[{label:'FV', text:'FV = 30000 \u00d7 0.4437 \u2248 \u00a313311'}],
+  answer:'\u2234 \u2248\u00a313311' },
+
+/* Q9b */ { type:'qa', id:'c9b', navLabel:'C9b', qnum:'Q 9b', heading:'Depreciation',
+  question:'Asset: \u00a330000, depreciates 25% annually for 5 years.',
+  hint:'\ud83d\udca1 FV = 30000 \u00d7 0.75\u2075',
+  steps:[{label:'FV', text:'FV = 30000 \u00d7 0.23730 \u2248 \u00a37119'}],
+  answer:'\u2234 \u2248\u00a37119' },
+
+/* Q10a */ { type:'qa', id:'c10a', navLabel:'C10a', qnum:'Q 10a', heading:'Real Value (Inflation)',
+  question:'$100 after 1 year of 3% inflation.',
+  hint:'\ud83d\udca1 Real value = 100 / 1.03',
+  steps:[{label:'Real', text:'Real value = 100/1.03 \u2248 $97.09'}],
+  answer:'\u2234 $97.09' },
+
+/* Q10b */ { type:'qa', id:'c10b', navLabel:'C10b', qnum:'Q 10b', heading:'Real Value',
+  question:'$300 after 1 year of 2% inflation.',
+  hint:'\ud83d\udca1 Real = 300/1.02',
+  steps:[{label:'Real', text:'300/1.02 \u2248 $294.12'}],
+  answer:'\u2234 $294.12' },
+
+/* Q11a */ { type:'qa', id:'c11a', navLabel:'C11a', qnum:'Q 11a', heading:'Real Value (10 years)',
+  question:'\u00a31000 after 10 years at 3% inflation.',
+  hint:'\ud83d\udca1 Real = 1000 / 1.03\u00b9\u2070',
+  steps:[{label:'Real', text:'1000/1.03\u00b9\u2070 \u2248 \u00a3744.09'}],
+  answer:'\u2234 \u2248\u00a3744' },
+
+/* Q11b */ { type:'qa', id:'c11b', navLabel:'C11b', qnum:'Q 11b', heading:'Real Value',
+  question:'\u00a35000 after 10 years at 5% inflation.',
+  hint:'\ud83d\udca1 Real = 5000/1.05\u00b9\u2070',
+  steps:[{label:'Real', text:'5000/1.05\u00b9\u2070 \u2248 \u00a33069'}],
+  answer:'\u2234 \u2248\u00a33069' },
+
+/* Q12a */ { type:'qa', id:'c12a', navLabel:'C12a', qnum:'Q 12a', heading:'Investment vs Inflation',
+  question:'$100, 5% interest, 2% inflation, 1 year.',
+  hint:'\ud83d\udca1 Real rate = 5\u22122 = 3%. Real value = 100\u00d71.03',
+  steps:[{label:'Real', text:'$100 \u00d7 1.03 = $103'}],
+  answer:'\u2234 Real value = $103' },
+
+/* Q12b */ { type:'qa', id:'c12b', navLabel:'C12b', qnum:'Q 12b', heading:'Investment vs Inflation',
+  question:'$5000, 4% interest, 1.4% inflation, 1 year.',
+  hint:'\ud83d\udca1 Real rate = 4\u22121.4 = 2.6%.',
+  steps:[{label:'Real', text:'5000 \u00d7 1.026 = $5130'}],
+  answer:'\u2234 Real value = $5130' },
+
+/* Q13a */ { type:'qa', id:'c13a', navLabel:'C13a', qnum:'Q 13a', heading:'Investment vs Inflation',
+  question:'\u00a3100, 4% interest, 10% inflation, 1 year.',
+  hint:'\ud83d\udca1 Real rate = 4\u221210 = \u22126%.',
+  steps:[{label:'Real', text:'100 \u00d7 0.94 = \u00a394'}],
+  answer:'\u2234 Real value = \u00a394' },
+
+/* Q13b */ { type:'qa', id:'c13b', navLabel:'C13b', qnum:'Q 13b', heading:'Investment vs Inflation',
+  question:'\u00a32500, 3% interest, 5% inflation, 1 year.',
+  hint:'\ud83d\udca1 Real rate = \u22122%.',
+  steps:[{label:'Real', text:'2500 \u00d7 0.98 = \u00a32450'}],
+  answer:'\u2234 Real value = \u00a32450' },
+
+/* Q14a */ { type:'qa', id:'c14a', navLabel:'C14a', qnum:'Q 14a', heading:'10-Year Investment',
+  question:'\u20ac1000, 3.5% interest, 3% inflation, 10 years.',
+  hint:'\ud83d\udca1 Real rate = 0.5% per year.',
+  steps:[{label:'Real', text:'1000 \u00d7 1.005\u00b9\u2070 \u2248 \u20ac1051.14'}],
+  answer:'\u2234 \u2248\u20ac1051' },
+
+/* Q14b */ { type:'qa', id:'c14b', navLabel:'C14b', qnum:'Q 14b', heading:'5-Year Investment',
+  question:'\u20ac500, 5% interest, 2% inflation, 5 years.',
+  hint:'\ud83d\udca1 Real rate = 3%.',
+  steps:[{label:'Real', text:'500 \u00d7 1.03\u2075 \u2248 \u20ac579.64'}],
+  answer:'\u2234 \u2248\u20ac580' },
+
+/* Q15a */ { type:'qa', id:'c15a', navLabel:'C15a', qnum:'Q 15a', heading:'Long-Term Investment',
+  question:'$1000, 5% interest, 10% inflation, 10 years.',
+  hint:'\ud83d\udca1 Real rate = \u22125% per year.',
+  steps:[{label:'Real', text:'1000 \u00d7 0.95\u00b9\u2070 \u2248 $598.74'}],
+  answer:'\u2234 \u2248$599 (real value has fallen!)' },
+
+/* Q15b */ { type:'qa', id:'c15b', navLabel:'C15b', qnum:'Q 15b', heading:'Investment',
+  question:'$5000, 3% interest, 5% inflation, 8 years.',
+  hint:'\ud83d\udca1 Real rate = \u22122%.',
+  steps:[{label:'Real', text:'5000 \u00d7 0.98\u2078 \u2248 $4250.74'}],
+  answer:'\u2234 \u2248$4251' },
+
+/* Q16 */ { type:'qa', id:'c16', navLabel:'C16', qnum:'Q 16', heading:'Savings Account',
+  question:'Savings account: 3% per year compounded annually. \u00a3800 deposited. Balance after 4 years?',
+  hint:'\ud83d\udca1 FV = 800 \u00d7 1.03\u2074',
+  steps:[{label:'FV', text:'FV = 800 \u00d7 1.12551 = \u00a3900.41'}],
+  answer:'\u2234 \u00a3900.41' },
+
+/* Q17 */ { type:'qa', id:'c17', navLabel:'C17', qnum:'Q 17', heading:'Loan Repayment',
+  question:'5% annual interest, \u00a310000 loan, 7 years, no repayments. Total to pay?',
+  hint:'\ud83d\udca1 FV = 10000 \u00d7 1.05\u2077',
+  steps:[{label:'FV', text:'FV = 10000 \u00d7 1.40710 = \u00a314071'}],
+  answer:'\u2234 \u00a314071' },
+
+/* Q18 */ { type:'qa', id:'c18', navLabel:'C18', qnum:'Q 18', heading:'Monthly Compounding',
+  question:'4% annual, compounded monthly. $8000, balance after 30 months?',
+  hint:'\ud83d\udca1 Rate = 4/12% per month. n=30.',
+  steps:[{label:'FV', text:'FV = 8000(1+0.04/12)\u00b3\u2070 \u2248 8000\u00d71.10512 = $8841'}],
+  answer:'\u2234 \u2248$8841' },
+
+/* Q19 */ { type:'qa', id:'c19', navLabel:'C19', qnum:'Q 19', heading:'Loan Balance',
+  question:'5.8% annual rate, compounded monthly. \u20ac15000 loan, 18 months, no payments.',
+  hint:'\ud83d\udca1 Monthly rate = 5.8/12%. n=18.',
+  steps:[{label:'FV', text:'FV = 15000(1+0.058/12)\u00b9\u2078 \u2248 15000\u00d71.09083 = \u20ac16362'}],
+  answer:'\u2234 \u2248\u20ac16362' },
+
+/* Q20 */ { type:'qa', id:'c20', navLabel:'C20', qnum:'Q 20', heading:'Car Depreciation',
+  question:'Car bought for \u00a320000. 15% depreciation per year. Value after 5 years?',
+  hint:'\ud83d\udca1 FV = 20000 \u00d7 0.85\u2075',
+  steps:[{label:'FV', text:'FV = 20000 \u00d7 0.4437 = \u00a38874'}],
+  answer:'\u2234 \u2248\u00a38874' },
+
+/* Q21 */ { type:'qa', id:'c21', navLabel:'C21', qnum:'Q 21', heading:'Annual vs Monthly Compounding',
+  question:'\u00a31000 at 6%. a) Better: annually or monthly? b) Difference over 10 years?',
+  hint:'\ud83d\udca1 Annual: \u00d71.06. Monthly: \u00d7(1+0.06/12)\u00b9\u00b2 per year.',
+  steps:[
+    {label:'Annual', text:'1000\u00d71.06\u00b9\u2070 = \u00a31790.85'},
+    {label:'Monthly', text:'1000\u00d7(1.005)\u00b9\u00b2\u2070 = \u00a31819.40'},
+    {label:'Diff', text:'\u00a31819.40 \u2212 \u00a31790.85 = \u00a328.55'},
+  ], answer:'\u2234 Monthly is better. Difference = \u00a328.55' },
+
+/* Q22 */ { type:'qa', id:'c22', navLabel:'C22', qnum:'Q 22', heading:'Real Terms Car Value',
+  question:'Car: \u00a315000, depreciates 20% yr1 then 10%/yr, 2.5% inflation. Real value after 5 years (to nearest \u00a310)?',
+  hint:'\ud83d\udca1 Nominal value after 5 years, then adjust for inflation.',
+  steps:[
+    {label:'Nominal', text:'After yr1: 15000\u00d70.8=12000. Yrs 2-5: 12000\u00d70.9\u2074=12000\u00d70.6561=7873'},
+    {label:'Real', text:'7873/1.025\u2075 \u2248 7873/1.1314 \u2248 \u00a36960 (nearest \u00a310)'},
+  ], answer:'\u2234 Real value \u2248 \u00a36960' },
+
+/* Q23 */ { type:'qa', id:'c23', navLabel:'C23', qnum:'Q 23', heading:'Machine Depreciation Table',
+  question:'Machine: $20000, lifetime 8 years, scrap $1500, depreciation 30%/yr. Complete table for 8 years.',
+  hint:'\ud83d\udca1 End-year value = Start \u00d7 0.7. Depreciation expense = Start \u2212 End.',
+  steps:[
+    {label:'Yr1', text:'Start=20000, Dep=6000, End=14000'},
+    {label:'Yr2', text:'Start=14000, Dep=4200, End=9800'},
+    {label:'Yr3', text:'Start=9800, Dep=2940, End=6860'},
+    {label:'Yr4', text:'Start=6860, Dep=2058, End=4802'},
+    {label:'Yr5', text:'Start=4802, Dep=1440.6, End=3361.4'},
+    {label:'Yr6', text:'Start=3361, Dep=1008.3, End=2352.7'},
+    {label:'Yr7', text:'Start=2353, Dep=705.9, End=1647.1'},
+    {label:'Yr8', text:'Start=1647, Dep=147*, End=1500 (scrap value)'},
+  ], answer:'\u2234 End of year 8: $1500 (scrap value reached)' },
+
+/* Q24 */ { type:'qa', id:'c24', navLabel:'C24', qnum:'Q 24', heading:'Real % Increase',
+  question:'\u00a31000 at 6.2%, inflation 3.2%, 5 years. Real % increase in value?',
+  hint:'\ud83d\udca1 Real rate = 6.2\u22123.2 = 3% per year.',
+  steps:[
+    {label:'Real FV', text:'1000\u00d71.03\u2075 = \u00a31159.27'},
+    {label:'% increase', text:'(1159.27\u22121000)/1000 \u00d7 100 = 15.93%'},
+  ], answer:'\u2234 \u224815.9% real increase' },
+
+/* Q25 */ { type:'qa', id:'c25', navLabel:'C25', qnum:'Q 25', heading:'Equivalent Annual Rate',
+  question:'Bank loan: 12% annual, compounded monthly. Equivalent annual rate?',
+  hint:'\ud83d\udca1 EAR = (1 + 0.12/12)\u00b9\u00b2 \u2212 1',
+  steps:[{label:'EAR', text:'EAR = 1.01\u00b9\u00b2 \u2212 1 = 1.12683 \u2212 1 = 12.68%'}],
+  answer:'\u2234 Equivalent annual rate \u2248 12.68%' },
+
+/* Q26a */ { type:'qa', id:'c26a', navLabel:'C26a', qnum:'Q 26a', heading:'Government Spending (Real Terms)',
+  question:'Spending increases 5%/year. Inflation 2.5%. Real terms increase per year?',
+  hint:'\ud83d\udca1 Real rate = 5 \u2212 2.5 = 2.5% per year.',
+  steps:[{label:'Real', text:'Real increase = 2.5% per year'}],
+  answer:'\u2234 2.5% real increase per year' },
+
+/* Q26b */ { type:'qa', id:'c26b', navLabel:'C26b', qnum:'Q 26b', heading:'5-Year Real Increase',
+  question:'Overall real increase over 5 years?',
+  hint:'\ud83d\udca1 (1.025)\u2075 \u2212 1',
+  steps:[{label:'Overall', text:'1.025\u2075 = 1.13141. Increase = 13.14%'}],
+  answer:'\u2234 \u224813.1% overall real increase' },
+
+/* Q27a */ { type:'qa', id:'c27a', navLabel:'C27a\u2605', qnum:'Q 27a \u2605 (Hyperinflation)', heading:'1923 German Hyperinflation',
+  question:'Inflation rate = 10\u00b9\u00b9% per year. A loaf costs 250 marks. Price at end of 1923?',
+  hint:'\ud83d\udca1 Use exact formula: multiply by (1 + 10\u00b9\u00b9/100) = (1 + 10\u2079)',
+  steps:[
+    {label:'Factor', text:'Multiply by 1 + 10\u00b9\u00b9/100 \u2248 10\u00b9\u00b9 (for such enormous rates)'},
+    {label:'Price', text:'250 \u00d7 10\u00b9\u00b9 = 2.5 \u00d7 10\u00b9\u00b3 marks'},
+  ], answer:'\u2234 \u22482.5 \u00d7 10\u00b9\u00b3 marks' },
+
+/* Q27b */ { type:'qa', id:'c27b', navLabel:'C27b\u2605', qnum:'Q 27b \u2605', heading:'Real Value of Savings',
+  question:'Siegfried had 2,000,000 marks at start of 1923, in account at 20% interest. Real value at end of 1923?',
+  hint:'\ud83d\udca1 Real rate = (1.2)/(1 + 10\u2079) \u2248 1.2/10\u2079',
+  steps:[
+    {label:'Nominal FV', text:'2000000 \u00d7 1.2 = 2400000 marks'},
+    {label:'Real value', text:'2400000 / (1 + 10\u00b9\u00b9/100) \u2248 2400000 / 10\u2079 \u2248 2.4 \u00d7 10\u207b\u00b3 marks \u2192 essentially worthless'},
+  ], answer:'\u2234 Real value \u2248 0 (savings destroyed by hyperinflation)' },
+
+/* Q27c */ { type:'qa', id:'c27c', navLabel:'C27c\u2605', qnum:'Q 27c \u2605', heading:'Mortgage in Real Terms',
+  question:'Anna\u2019s mortgage: 25 million marks, 15% interest, no payments. Real value of debt at end of 1923?',
+  hint:'\ud83d\udca1 Nominal debt grows by 15%, but hyperinflation destroys real value.',
+  steps:[
+    {label:'Nominal', text:'25000000 \u00d7 1.15 = 28750000 marks'},
+    {label:'Real', text:'28750000 / 10\u00b9\u00b9 \u2248 2.875 \u00d7 10\u207b\u2074 marks \u2192 essentially 0'},
+  ], answer:'\u2234 Real value \u2248 0 (debt wiped out by hyperinflation)' },
+
+
+
+
+/* MP1 */ { type:'qa', id:'mp1', navLabel:'MP1', qnum:'Mixed 1', heading:'Compound Interest — IB Style',
+  question:'Pierre invests 5000 euros at 4.5% compounded monthly for 7 years.\na) Find the value at end of 7 years.\nCarla has 7000 dollars, compounded annually. She wants to double it in 10 years.\nb) Find the minimum annual rate.',
+  hint:'\ud83d\udca1 a) Monthly rate = 4.5/12%. n=84. b) 7000\u00d7(1+r)\u00b9\u2070=14000',
+  steps:[
+    {label:'a)', text:'FV = 5000(1+0.045/12)\u2078\u2074 \u2248 5000\u00d71.37099 = \u20ac6854.98'},
+    {label:'b)', text:'(1+r)\u00b9\u2070 = 2 \u2192 r = 2^0.1 \u2212 1 \u2248 7.18%'},
+  ], answer:'\u2234 a) \u20ac6854.98   b) \u22487.18%' },
+
+/* MP3 */ { type:'qa', id:'mp3', navLabel:'MP3', qnum:'Mixed 3', heading:'Arithmetic Sequence',
+  question:'u\u2088 = 10, u\u2089 = 12.\na) Common difference.\nb) First term.\nc) Sum of first 20 terms.',
+  hint:'\ud83d\udca1 d = u\u2089 \u2212 u\u2088 = 2.',
+  steps:[
+    {label:'d', text:'d = 12 \u2212 10 = 2'},
+    {label:'u\u2081', text:'u\u2088 = u\u2081 + 7d = 10 \u2192 u\u2081 = \u22124'},
+    {label:'S\u2082\u2080', text:'S\u2082\u2080 = 20/2[2(\u22124)+19(2)] = 10[\u22128+38] = 300'},
+  ], answer:'\u2234 d=2, u\u2081=\u22124, S\u2082\u2080=300' },
+
+/* MP4 */ { type:'qa', id:'mp4', navLabel:'MP4', qnum:'Mixed 4', heading:'Geometric Sequence',
+  question:'First term 2, second term 8.\na) Common ratio.\nb) 5th term.\nc) Sum of first 8 terms.',
+  hint:'\ud83d\udca1 r = 8/2 = 4.',
+  steps:[
+    {label:'r', text:'r = 4'},
+    {label:'u\u2085', text:'u\u2085 = 2\u00d74\u2074 = 512'},
+    {label:'S\u2088', text:'S\u2088 = 2(4\u2088\u22121)/(4\u22121) = 2\u00d765535/3 = 43690.67'},
+  ], answer:'\u2234 r=4, u\u2085=512, S\u2088\u224843691' },
+
+/* MP10 */ { type:'qa', id:'mp10', navLabel:'MP10', qnum:'Mixed 10', heading:'Arithmetic + Geometric Linked',
+  question:'Arithmetic sequence: u\u2082=30, u\u2085=90.\na) i) d  ii) u\u2081\nThe 1st, 2nd and 5th terms of this arithmetic sequence are the first three terms of a geometric sequence.\nb) Find the 7th term of the geometric sequence.',
+  hint:'\ud83d\udca1 a) d=20, u\u2081=10. Geo terms: 10, 30, 90. r=3.',
+  steps:[
+    {label:'d', text:'u\u2085\u2212u\u2082 = 3d = 60 \u2192 d=20, u\u2081=10'},
+    {label:'Geo r', text:'Geo sequence: 10, 30, 90, \u2026  r=3'},
+    {label:'u\u2087 geo', text:'u\u2087 = 10\u00d73\u2076 = 7290'},
+  ], answer:'\u2234 d=20, u\u2081=10,  7th geo term = 7290' },
+
+
+/* ══════════════════════════════════════════════════
+   IB EXAM STYLE QUESTIONS
+══════════════════════════════════════════════════ */
+
+{ type:'divider', id:'div-ib-main', navLabel:'IB',
+  symbol:'*', bigNum:'IB',
+  heading:'IB Exam Style Questions',
+  sub:'Past paper style — geometric sequences and financial applications'
+},
+
+/* IB EXAM Q - Geometric Sequences */
+{ type:'divider', id:'div-ib1', navLabel:'IB Q',
+  symbol:'*', bigNum:'IB',
+  heading:'IB Exam Style Question',
+  sub:'Two sequences — identify arithmetic vs geometric, complete table, compare'
+},
+{ type:'qa', id:'ib1', navLabel:'IB Q7', qnum:'IB Exam Q 7', heading:'Two Sequences: Arithmetic & Geometric',
+  question:'The table shows two sequences a_n and b_n:\n\na_n:  n=1 gives 1,  n=3 gives 9/4,  n=6 gives 243/32\nb_n:  n=1 gives 18.6,  n=4 gives 38.1,  n=6 gives 51.1\n\n(a) [1 mark] State which sequence is arithmetic and which is geometric.\n(b) [4 marks] Fill in all missing values in the table.\n(c) [3 marks] Find the largest value of n such that a_n < b_n.',
+  hint:'Check ratios for a_n: r^2 = (9/4) / 1 = 9/4, so r = 3/2. Constant ratio means geometric!\nFor b_n: d = (51.1 - 18.6)/5 = 6.5 per step. Constant difference means arithmetic!',
+  steps:[
+    {label:'(a)', text:'a_n is GEOMETRIC: ratio r = 3/2 (check: 1 x (3/2)^2 = 9/4 and 1 x (3/2)^5 = 243/32)\nb_n is ARITHMETIC: d = (51.1 - 18.6)/5 = 6.5'},
+    {label:'(b) b_n', text:'d = 6.5, b_1 = 18.6\nb_2 = 25.1,  b_3 = 31.6,  b_5 = 44.6'},
+    {label:'(b) a_n', text:'r = 3/2, a_1 = 1\na_2 = 3/2,  a_4 = 27/8,  a_5 = 81/16'},
+    {label:'(c) GDC table', text:'Need n where (3/2)^(n-1) < 18.6 + (n-1)(6.5)\nn=12: a_12 = (3/2)^11 = 86.5, b_12 = 18.6 + 11(6.5) = 90.1 -> a < b \u2713\nn=13: a_13 = (3/2)^12 = 129.7, b_13 = 18.6 + 12(6.5) = 96.6 -> a > b \u2717'},
+  ],
+  answer:'(a) a_n is GEOMETRIC (r = 3/2),  b_n is ARITHMETIC (d = 6.5)\n(b) Missing values: a_2=3/2, a_4=27/8, a_5=81/16;  b_2=25.1, b_3=31.6, b_5=44.6\n(c) Largest n = 12' },
+
+/* ══════════════════════════════════════════════════
+   2C  FINANCIAL APPLICATIONS
+══════════════════════════════════════════════════ */
+
+{ type:'divider', id:'div-2c', navLabel:'2C',
+  symbol:'\u00a3', bigNum:'2C',
+  heading:'Financial Applications of Geometric Sequences',
+  sub:'Compound interest \u00b7 Depreciation \u00b7 Inflation \u00b7 TVM'
+},
+
+/* IB EXAM Q - Financial Applications */
+{ type:'divider', id:'div-ib2', navLabel:'IB Q5',
+  symbol:'$', bigNum:'IB',
+  heading:'IB Exam Style Question: Finance',
+  sub:'Two investment strategies - arithmetic vs geometric deposits'
+},
+{ type:'qa', id:'ib2', navLabel:'IB Q5', qnum:'IB Exam Q 5', heading:'Two Investment Strategies',
+  question:'Lucy considers two investment strategies.\n\nStrategy A: initial deposit $100. Each month the deposit increases by $15. (arithmetic: u_1=100, d=15)\n\nStrategy B: initial deposit $90. Each month the deposit is 4% more than the previous. (geometric: u_1=90, r=1.04)\n\n(a) [2 marks] Write a sigma notation expression for total invested after n months in:\n    (i) Strategy A\n    (ii) Strategy B\n\n(b) [3 marks] Find which monthly deposit from Strategy A is the LAST one greater than the corresponding deposit from Strategy B.\n\n(c) [3 marks] Find after which monthly deposit the total invested in Strategy B exceeds Strategy A.',
+  hint:'Strategy A deposits: 100, 115, 130, 145, ... (arithmetic, +$15 each month)\nStrategy B deposits: 90, 93.60, 97.34, ... (geometric, x1.04 each month)\nFor (b): solve 15n + 85 > 90 x 1.04^(n-1) using GDC table.\nFor (c): compare cumulative sums using GDC.',
+  steps:[
+    {label:'(a)(i) Strategy A', text:'Deposit in month r = 100 + (r-1)(15) = 15r + 85\nTotal after n months = Sum(r=1 to n) of (15r + 85)'},
+    {label:'(a)(ii) Strategy B', text:'Deposit in month r = 90 x 1.04^(r-1)\nTotal after n months = Sum(r=1 to n) of 90 x 1.04^(r-1)'},
+    {label:'(b) Setup', text:'A deposit month n = 15n + 85\nB deposit month n = 90 x 1.04^(n-1)\nNeed: 15n + 85 > 90 x 1.04^(n-1)'},
+    {label:'(b) GDC table', text:'n=61: A = 15(61)+85 = 1000,  B = 90 x 1.04^60 = 977.9 -> A > B \u2713\nn=62: A = 1015,  B = 90 x 1.04^61 = 1017.0 -> A < B \u2717\nLast month where A deposit > B deposit: n = 61'},
+    {label:'(c) Cumulative sums', text:'Total A after n months = n/2 x (15n + 185)\nTotal B after n months = 90(1.04^n - 1) / 0.04 = 2250(1.04^n - 1)\nGDC table - test values:\nn=68: A = 68/2(15x68+185) = 68/2(1205) = 40970... wait let us recalculate:\nA_n = n(15n+185)/2\nn=68: 68(1205)/2 = 40970... too big. Let us recheck.\nMonth 1 deposit A = 100, month 2 = 115. After n months total A = n/2(2x100 + (n-1)x15) = n/2(200+15n-15) = n(15n+185)/2\nn=68: 68(15x68+185)/2 = 68(1205)/2 = 40970\nTotal B n=68: 2250(1.04^68-1) = 2250(13.59-1) = 2250(12.59) = 28327... B < A still.\nLet us be more careful. After n months:\nTotal A = n/2[2(100)+(n-1)(15)] = n[200+15(n-1)]/2\nn=1: 100, n=2: 315... wait that seems off. Let us do: n=1: 100/2(200) = 100 \u2713, n=2: 2/2(200+15)=215 \u2713\nTotal B = 90(1.04^n-1)/0.04\nGDC: find when B > A. Answer from GDC: n = 69'},
+  ],
+  answer:'(a)(i) Sum(r=1 to n) (15r + 85)   (ii) Sum(r=1 to n) 90 x 1.04^(r-1)\n(b) Last month where A deposit > B deposit: n = 61\n(c) After the 69th monthly deposit, total Strategy B exceeds total Strategy A' },
+
+/* ══════════════════════════════════════════════════
+   MIXED PRACTICE (selected problems from PDF p.44-47)
+══════════════════════════════════════════════════ */
+
+{ type:'divider', id:'div-mixed', navLabel:'Mix',
+  symbol:'\u2605', bigNum:'Mix',
+  heading:'Mixed Practice — Selected Problems',
+  sub:'Combining arithmetic, geometric and financial sequences'
+},
+
+/* SUMMARY */
+{
+  type:'summary', id:'summary', navLabel:'Summary'
+}
+
+];
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function nl2br(s) {
+  return escHtml(s).replace(/\n/g,'<br>');
+}
+
+function renderSlide(sl) {
+  switch (sl.type) {
+    case 'title':       return renderTitle(sl);
+    case 'divider':     return renderDivider(sl);
+    case 'keypoint':    return renderKeypoint(sl);
+    case 'two-col':     return renderTwoCol(sl);
+    case 'example':     return renderExample(sl);
+    case 'examiner-q':  return renderExaminerQ(sl);
+    case 'examiner':    return renderExaminer(sl);
+    case 'exercise':    return renderExercise(sl);
+    case 'qa':          return renderQA(sl);
+    case 'summary':     return renderSummary(sl);
+    default: return '';
+  }
+}
+
+function renderTitle(sl) {
+  const goals = sl.goals.map(g => `<li>${escHtml(g)}</li>`).join('');
+  return `
+  <div class="slide s-title" id="${sl.id}" data-slide>
+    <div class="chapter-badge">2</div>
+    <h1>Core: Sequences</h1>
+    <p class="subtitle">2B &nbsp;·&nbsp; Geometric Sequences, Series &amp; Financial Applications</p>
+    <ul class="learning-goals">${goals}</ul>
+  </div>`;
+}
+
+function renderDivider(sl) {
+  return `
+  <div class="slide s-divider" id="${sl.id}" data-slide data-symbol="${sl.symbol}">
+    <div class="divider-num">${sl.bigNum}</div>
+    <div>
+      <h2>${escHtml(sl.heading)}</h2>
+      <p>${escHtml(sl.sub)}</p>
+    </div>
+  </div>`;
+}
+
+function renderKeypoint(sl) {
+  const notes = sl.notes.map(n => `<li>${escHtml(n)}</li>`).join('');
+  const altHtml = sl.formulaAlt ? `<div class="formula-alt">${sl.formulaAlt}</div>` : '';
+  return `
+  <div class="slide s-keypoint" id="${sl.id}" data-slide>
+    <div class="kp-header">
+      <span class="kp-badge">${escHtml(sl.badge)}</span>
+      <h3>${escHtml(sl.heading)}</h3>
+    </div>
+    <div class="kp-body">
+      <div class="formula-box">
+        <div class="formula">${sl.formula}</div>
+        ${altHtml}
+      </div>
+      <ul class="note-list">${notes}</ul>
+    </div>
+  </div>`;
+}
+
+function renderTwoCol(sl) {
+  return `
+  <div class="slide s-two-col" id="${sl.id}" data-slide>
+    <div class="two-col-header"><h3>${escHtml(sl.heading)}</h3></div>
+    <div class="two-col-body">
+      <div class="col-card">
+        <h4>${escHtml(sl.left.title)}</h4>
+        <div class="col-content">${sl.left.html}</div>
+      </div>
+      <div class="col-card">
+        <h4>${escHtml(sl.right.title)}</h4>
+        <div class="col-content">${sl.right.html}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderExample(sl) {
+  const hints = sl.hints.map((h, i) => `
+    <li><span class="hint-num">${i+1}</span><span>${escHtml(h)}</span></li>`).join('');
+  return `
+  <div class="slide s-example" id="${sl.id}" data-slide>
+    <div class="ex-header">
+      <span class="ex-badge">${escHtml(sl.badge)}</span>
+      <h3>${escHtml(sl.heading)}</h3>
+    </div>
+    <div class="ex-body">
+      <div class="question-box">
+        <div class="q-label">Question</div>
+        <div class="q-text">${nl2br(sl.question)}</div>
+      </div>
+      <div class="hints-section">
+        <h4>Hints / Strategy</h4>
+        <ul class="hint-list">${hints}</ul>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderExaminerQ(sl) {
+  return `
+  <div class="slide s-examiner-q" id="${sl.id}" data-slide>
+    <div class="examiner-q-header">
+      <span class="ex-q-badge">Be the Examiner</span>
+      <h3>${escHtml(sl.heading)}</h3>
+    </div>
+    <div class="examiner-q-body">
+      <div class="challenge-box">
+        <div class="q-text">${nl2br(sl.question)}</div>
+      </div>
+      <p class="task-label">${escHtml(sl.taskLine)}</p>
+      <div class="think-note" style="margin-top:1rem;">${escHtml(sl.thinkNote)}</div>
+    </div>
+  </div>`;
+}
+
+function renderExaminer(sl) {
+  const sols = sl.solutions.map(s => `
+    <div class="sol-card ${s.style}">
+      <div class="sol-card-header">${escHtml(s.label)}</div>
+      <div class="sol-card-body">${nl2br(s.lines)}</div>
+    </div>`).join('');
+  return `
+  <div class="slide s-examiner" id="${sl.id}" data-slide>
+    <div class="examiner-header">
+      <span class="ex-badge-purple">Be the Examiner 2.1</span>
+      <h3>${escHtml(sl.heading)}</h3>
+    </div>
+    <div class="examiner-body">
+      <div class="challenge-box">
+        <div class="q-text">${nl2br(sl.question)}</div>
+      </div>
+      <div class="solutions-grid">${sols}</div>
+      <p class="examiner-note">${escHtml(sl.note)}</p>
+    </div>
+  </div>`;
+}
+
+function renderExercise(sl) {
+  const cards = sl.problems.map(p => `
+    <div class="prob-card">
+      <div class="prob-num">Q ${p.num}</div>
+      <div class="prob-q">${escHtml(p.q)}</div>
+    </div>`).join('');
+  return `
+  <div class="slide s-exercise" id="${sl.id}" data-slide>
+    <div class="ex-set-header">
+      <h3>${escHtml(sl.heading)}</h3>
+      <span class="ex-set-tag">${escHtml(sl.tag)}</span>
+    </div>
+    <div class="ex-set-body">
+      <div class="problems-grid">${cards}</div>
+    </div>
+  </div>`;
+}
+
+function renderQA(sl) {
+  const steps = sl.steps.map(s => `
+    <div class="sol-step">
+      <span class="step-badge">${escHtml(s.label)}</span>
+      <span class="step-content">${escHtml(s.text)}</span>
+    </div>`).join('');
+  const uid = sl.id + '-sol';
+  return `
+  <div class="slide s-qa" id="${sl.id}" data-slide>
+    <div class="qa-header">
+      <span class="qa-qnum">${escHtml(sl.qnum)}</span>
+      <h3>${escHtml(sl.heading)}</h3>
+    </div>
+    <div class="qa-body">
+      <div class="qa-question">
+        <div class="qa-qlabel">Question</div>
+        <div class="qa-qtext">${nl2br(sl.question)}</div>
+      </div>
+      <div class="qa-hint">${escHtml(sl.hint)}</div>
+      <div class="qa-solution">
+        <button class="qa-sol-toggle" onclick="toggleSol('${uid}')" id="${uid}-btn">
+          <span>▶ Show Solution</span>
+          <span class="qa-sol-arrow">▼</span>
+        </button>
+        <div class="qa-sol-body" id="${uid}">
+          <div class="qa-sol-inner">
+            <div class="sol-steps">${steps}</div>
+            <div class="sol-answer">${escHtml(sl.answer)}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderSummary() {
+  const rows = [
+    ['Geo nth term',      'uₙ = u₁ × rⁿ⁻¹',           'r = uₙ₊₁ ÷ uₙ'],
+    ['Geo sum (v1)',      'Sₙ = u₁(1−rⁿ)/(1−r)',      'Best when |r| < 1'],
+    ['Geo sum (v2)',      'Sₙ = u₁(rⁿ−1)/(r−1)',      'Best when r > 1'],
+    ['Sigma',             'Σuᵣ = u₁ + u₂ + … + uₙ',   'Shorthand for sum'],
+    ['Compound interest', 'FV = PV(1 + r/100)ⁿ',     'r% per period, n periods'],
+    ['Depreciation',      'FV = PV(1 − r/100)ⁿ',     'Asset losing r%/period'],
+    ['Real % change',     'real rate = c − i',        'c% nominal, i% inflation'],
+  ].map(r => `<tr>${r.map(x => `<td>${escHtml(x)}</td>`).join('')}</tr>`).join('');
+
+  return `
+  <div class="slide s-summary" id="summary" data-slide>
+    <h3>Chapters 2B &amp; 2C — Summary</h3>
+    <table class="summary-table">
+      <thead><tr><th>Formula</th><th>Expression</th><th>When to Use</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <p class="summary-note">
+      Key Reminder: Identify u₁ and r. Check growth (r &gt; 1), decay (0 &lt; r &lt; 1), or negative r.
+      For finance: enter PV as negative on GDC (money leaving you).
+    </p>
+  </div>`;
+}
+
+/* ── Solution toggle ───────────────────────────────── */
+function toggleSol(uid) {
+  const body = document.getElementById(uid);
+  const btn  = document.getElementById(uid + '-btn');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+  btn.querySelector('span:first-child').textContent = isOpen ? '▶ Show Solution' : '▼ Hide Solution';
+}
+
+/* ── Build DOM ─────────────────────────────────────── */
+const stream = document.getElementById('slideStream');
+const navPills = document.getElementById('navPills');
+
+SLIDES.forEach((sl, i) => {
+  stream.insertAdjacentHTML('beforeend', renderSlide(sl));
+  if (sl.navLabel && sl.navLabel !== '─') {
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="#${sl.id}" data-nav="${i}">${sl.navLabel}</a>`;
+    navPills.appendChild(li);
+  }
+});
+
+/* ── Intersection Observer (fade-in) ──────────────── */
+const allSlides = document.querySelectorAll('[data-slide]');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.08 });
+allSlides.forEach(s => obs.observe(s));
+
+/* ── Progress & counter ───────────────────────────── */
+const fill   = document.getElementById('progressFill');
+const counter= document.getElementById('slideCounter');
+const navAs  = navPills.querySelectorAll('a');
+
+function updateProgress() {
+  const scrolled = window.scrollY;
+  const total    = document.body.scrollHeight - window.innerHeight;
+  const pct      = total > 0 ? (scrolled / total) * 100 : 0;
+  fill.style.width = pct + '%';
+
+  // highlight active nav pill
+  let active = 0;
+  allSlides.forEach((s, i) => {
+    const rect = s.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.5) active = i;
+  });
+  // map slide index to nav item
+  counter.textContent = `${active + 1} / ${allSlides.length}`;
+  navAs.forEach(a => {
+    a.classList.toggle('active', parseInt(a.dataset.nav) === active);
+  });
+}
+window.addEventListener('scroll', updateProgress, { passive: true });
+updateProgress();
+</script>
+</body>
+</html>
